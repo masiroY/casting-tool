@@ -506,10 +506,19 @@
     return rows;
   }
 
+  function isFilled(val) {
+    return String(val ?? '').trim() !== '';
+  }
+
+  function isDashOnly(val) {
+    const s = String(val ?? '').trim();
+    return s === '-' || s === 'ー' || s === '―';
+  }
+
   function parsePrice(val) {
     if (!val) return null;
     const str = String(val).trim();
-    if (!str || str === '-' || str === 'ー' || str === '―') return null;
+    if (!str || isDashOnly(str)) return null;
     const normalized = str.replace(/[０-９．]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
     const match = normalized.match(/\d+(\.\d+)?/);
     return match ? parseFloat(match[0]) : null;
@@ -561,8 +570,8 @@
     const ku100Badge = (currentMode === 'binaural' && va.ku100) ? `<span class="ku100-badge">KU100</span>` : '';
     const pickupHtml = isPickup ? `<span class="pickup-badge">Pick Up!</span>` : '';
     const kanaHtml = va.kana ? `<p class="va-kana">${escapeHtml(va.kana)}</p>` : '';
-    const urlBtn = va.url ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
-    const xBtn = va.x ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
+    const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
+    const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
     return `
       <article class="card">
@@ -646,7 +655,7 @@
       const idxName = findColIndex(headers, ['声優名', '名前']);
       const idxMono = findColIndex(headers, ['モノラル']);
       const idxBin = findColIndex(headers, ['バイノーラル']);
-      const idxUrl = findColIndex(headers, ['依頼関連ページ', '価格ページ', 'URL']);
+      const idxUrl = findColIndex(headers, ['依頼関連ページ', '価格ページ', '料金ページ', 'URL']);
       const idxX = findColIndex(headers, ['Xアカウント', 'Twitter']);
       const idxKana = findColIndex(headers, ['よみがな', '読み仮名', 'ふりがな', 'かな']);
       const idxPickup = findColIndex(headers, ['ピックアップ', 'pickup', 'PickUp']);
@@ -656,24 +665,28 @@
       voiceActors = rows.slice(1)
         .map(row => {
           const name = (row[idxName] || '').trim();
-          if (!name) return null;
+          const kana = idxKana !== -1 ? (row[idxKana] || '').trim() : '';
+          const monoRaw = idxMono !== -1 ? (row[idxMono] || '').trim() : '';
+          const binRaw = idxBin !== -1 ? (row[idxBin] || '').trim() : '';
+          const url = idxUrl !== -1 ? (row[idxUrl] || '').trim() : '';
+          const x = idxX !== -1 ? (row[idxX] || '').trim() : '';
 
-          const monoRaw = idxMono !== -1 ? row[idxMono] : '';
-          const binRaw = idxBin !== -1 ? row[idxBin] : '';
+          // 声優名・読み仮名・モノラル・バイノーラル・料金ページ・Xアカウントがすべて埋まっている人のみ表示（"-"も埋まっている判定）
+          if (!isFilled(name) || !isFilled(kana) || !isFilled(monoRaw) || !isFilled(binRaw) || !isFilled(url) || !isFilled(x)) {
+            return null;
+          }
+
           const mono = parsePrice(monoRaw);
           const binaural = parsePrice(binRaw);
 
-          // モノラルもバイノーラルも価格未登録なら一覧から除外
-          if (mono === null && binaural === null) return null;
-
           return {
-            kana: idxKana !== -1 ? (row[idxKana] || '').trim() : '',
+            kana,
             name,
             mono,
             binaural,
             ku100: hasKU100(monoRaw) || hasKU100(binRaw),
-            url: idxUrl !== -1 ? (row[idxUrl] || '').trim() : '',
-            x: idxX !== -1 ? (row[idxX] || '').trim() : '',
+            url,
+            x,
             pickup: idxPickup !== -1 ? isPickupFlag(row[idxPickup]) : false
           };
         })
