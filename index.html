@@ -75,7 +75,7 @@
       margin: 0;
     }
     .notice-box p {
-      margin: 3px 0;
+      margin: 4px 0;
     }
 
     /* コントロールパネル */
@@ -352,13 +352,45 @@
       font-size: 0.84rem;
       color: var(--muted);
     }
-    footer p { margin: 4px 0; }
+    footer p { margin: 6px 0; }
     footer a {
       color: var(--primary);
       text-decoration: none;
       font-weight: bold;
     }
     footer a:hover { text-decoration: underline; }
+    .circle-link-wrap {
+      margin: 14px 0 10px;
+    }
+    .circle-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s;
+    }
+    .circle-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 92, 119, 0.14);
+    }
+    .circle-link-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -372,7 +404,7 @@
       そんなサークル主様のための、キャスティング・予算検討のとっかかりツールです。
     </p>
     <div class="notice-box">
-      <p>※本ツールに記載の金額は、各声優様の公式サイトから抜粋したざっくりとした概算値です。正確な金額や条件は必ず公式サイトをご確認いただくか、声優様ご本人へ直接お問い合わせください。</p>
+      <p>※本ツールに記載の金額は、各声優様の公式サイトから抜粋したざっくりとした概算値です。<br>正確な金額や条件は必ず公式サイトをご確認いただくか、声優様ご本人へ直接お問い合わせください。</p>
       <p>※現在は「宅録」のモノラル・バイノーラル料金のみ対応しております。</p>
       <p>※掲載する声優様情報は順次追加予定です。</p>
     </div>
@@ -431,6 +463,11 @@
 
   <footer>
     <p>掲載内容の修正・削除をご希望の声優様は、お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。速やかに対応いたします。</p>
+    <div class="circle-link-wrap">
+      <a href="https://ci-en.dlsite.com/creator/30233" target="_blank" rel="noopener" class="circle-link-btn">
+        <span class="dot"></span>制作・管理：宵之世舎（Ci-en）
+      </a>
+    </div>
     <p>&copy; 宵之世舎</p>
   </footer>
 </div>
