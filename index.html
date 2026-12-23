@@ -199,8 +199,23 @@
       font-weight: bold;
       color: var(--muted);
     }
-    #resultCount {
-      color: var(--text);
+    #resultCount { color: var(--text); }
+
+    /* 読み込み・エラー表示 */
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      grid-column: 1 / -1;
+    }
+    .status-box.error {
+      color: #b91c1c;
+      background: #fef2f2;
+      border-color: #fecaca;
     }
 
     /* カード一覧 */
@@ -225,9 +240,7 @@
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
     }
-    .card-header {
-      margin-bottom: 14px;
-    }
+    .card-header { margin-bottom: 14px; }
     .pickup-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -383,7 +396,7 @@
       <!-- 単価から探す用 -->
       <div class="control-group" id="unitPriceGroup">
         <label>上限文字単価 <span id="maxPriceLabel" class="range-val">6円以下</span></label>
-        <input type="range" id="maxPrice" min="4" max="15" step="0.5" value="6">
+        <input type="range" id="maxPrice" min="4" max="20" step="0.5" value="6">
       </div>
 
       <!-- 予算から逆算する用 -->
@@ -401,13 +414,15 @@
   </section>
 
   <div class="meta-bar">
-    <span id="resultCount">該当：0名（五十音順）</span>
+    <span id="resultCount">データを読み込み中...</span>
   </div>
 
-  <div id="vaGrid" class="grid"></div>
+  <div id="vaGrid" class="grid">
+    <div class="status-box">スプレッドシートから最新データを読み込んでいます…</div>
+  </div>
 
-  <!-- ランダム3名表示のピックアップ枠 -->
-  <section class="pickup-section">
+  <!-- ランダム3名表示のピックアップ枠（○が1人以上いるときだけ表示） -->
+  <section id="pickupSection" class="pickup-section hidden">
     <div class="pickup-header">
       <span class="pickup-title">Pick Up! 宵之世舎おすすめの声優様</span>
     </div>
@@ -421,33 +436,11 @@
 </div>
 
 <script>
-  // 今揃っている11名のデータ（五十音順ソート用にkanaを使用）
-  const voiceActors = [
-    { kana: "あさぎしき", name: "浅木式", mono: 7, binaural: 9, ku100: true, url: "https://www.asagishiki.com/voice-guideline/", x: "" },
-    { kana: "おおさかなるみ", name: "逢坂成美", mono: 7, binaural: 7, ku100: false, url: "https://coconarumina8.wixsite.com/cocont-no-yakata/%E8%A4%87%E8%A3%BD-%E3%81%94%E4%BE%9D%E9%A0%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-1", x: "" },
-    { kana: "おおやまちろる", name: "大山チロル", mono: 9, binaural: null, ku100: false, url: "https://tareusachiroru.wixsite.com/ooyamachiroru/%E5%85%B1%E9%80%9A", x: "https://x.com/chiroru_o_" },
-    { kana: "おとくらゆい", name: "乙倉ゆい", mono: 8.1, binaural: 8.1, ku100: false, url: "https://www.otyi322.com/", x: "" },
-    { kana: "くもやはち", name: "雲八はち", mono: 6, binaural: 6, ku100: false, url: "https://kumoyahachi.com/request/", x: "https://x.com/CV_kumoyahachi" },
-    { kana: "すずかみなせ", name: "涼花みなせ", mono: 5, binaural: 7, ku100: true, url: "https://www.szkminase.com/order", x: "https://x.com/suzuka_minase" },
-    { kana: "ひなたゆか", name: "陽向葵ゅか", mono: 12, binaural: 12, ku100: true, url: "https://hinatayuka.com/contact", x: "https://x.com/yukanyan2525" },
-    { kana: "みこしばいずみ", name: "御子柴泉", mono: 5, binaural: null, ku100: false, url: "https://berry-company.com/voice-request/mikoshiba/", x: "" },
-    { kana: "みもりあいの", name: "みもりあいの", mono: 7, binaural: null, ku100: false, url: "https://www.mimoriaino.net/order", x: "https://x.com/mimo_chorion" },
-    { kana: "もちりあむ", name: "餅梨あむ", mono: 5, binaural: null, ku100: false, url: "https://mochiriamu.wixsite.com/reamuru/%E3%81%94%E4%BE%9D%E9%A0%BC-%E6%96%99%E9%87%91%E7%9B%AE%E5%AE%89", x: "" },
-    { kana: "ゆずきつばめ", name: "柚木つばめ", mono: 10, binaural: 10, ku100: false, url: "https://yuzuki-tsubame.com/job-request/", x: "https://x.com/re_re_tsubame" }
-  ];
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
 
-  // 配列をランダムにシャッフルする関数（画面読み込み時に1回だけ実行）
-  function shuffle(array) {
-    const arr = [...array];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  // ページ読み込み時にランダムで3名を選出（文字数やスライダー操作では変わらないように固定）
-  const randomPickups = shuffle(voiceActors).slice(0, 3);
+  let voiceActors = [];
+  let randomPickups = [];
+  let isLoaded = false;
 
   let currentMode = 'mono';
   let currentSearchType = 'unit'; // 'unit' or 'budget'
@@ -460,11 +453,105 @@
   const unitPriceGroup = document.getElementById('unitPriceGroup');
   const budgetGroup = document.getElementById('budgetGroup');
   const vaGrid = document.getElementById('vaGrid');
+  const pickupSection = document.getElementById('pickupSection');
   const pickupGrid = document.getElementById('pickupGrid');
   const resultCount = document.getElementById('resultCount');
 
+  // RFC4180準拠のシンプルなCSVパーサー
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const next = text[i + 1];
+
+      if (inQuotes) {
+        if (char === '"' && next === '"') {
+          cell += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = false;
+        } else {
+          cell += char;
+        }
+      } else {
+        if (char === '"') {
+          inQuotes = true;
+        } else if (char === ',') {
+          row.push(cell);
+          cell = '';
+        } else if (char === '\r' && next === '\n') {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+          i++;
+        } else if (char === '\n' || char === '\r') {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += char;
+        }
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function parsePrice(val) {
+    if (!val) return null;
+    const str = String(val).trim();
+    if (!str || str === '-' || str === 'ー' || str === '―') return null;
+    const normalized = str.replace(/[０-９．]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
+    const match = normalized.match(/\d+(\.\d+)?/);
+    return match ? parseFloat(match[0]) : null;
+  }
+
+  function hasKU100(val) {
+    return val ? /ku\s*100/i.test(String(val)) : false;
+  }
+
+  function isPickupFlag(val) {
+    if (!val) return false;
+    const s = String(val).trim().toLowerCase();
+    return s === '○' || s === '〇' || s === 'o' || s === '1' || s === 'true' || s === 'yes';
+  }
+
+  function findColIndex(headers, keywords) {
+    return headers.findIndex(h => {
+      const clean = h.replace(/\s+/g, '');
+      return keywords.some(k => clean.includes(k));
+    });
+  }
+
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   function formatYen(num) {
     return Math.round(num).toLocaleString('ja-JP') + '円';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function createCard(va, chars, isPickup = false) {
@@ -473,8 +560,9 @@
     const estText = price !== null ? `概算：<strong>${formatYen(price * chars)}</strong>` : '概算：―';
     const ku100Badge = (currentMode === 'binaural' && va.ku100) ? `<span class="ku100-badge">KU100</span>` : '';
     const pickupHtml = isPickup ? `<span class="pickup-badge">Pick Up!</span>` : '';
-    const kanaHtml = va.kana ? `<p class="va-kana">${va.kana}</p>` : '';
-    const xBtn = va.x ? `<a href="${va.x}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
+    const kanaHtml = va.kana ? `<p class="va-kana">${escapeHtml(va.kana)}</p>` : '';
+    const urlBtn = va.url ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
+    const xBtn = va.x ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
     return `
       <article class="card">
@@ -482,7 +570,7 @@
           <div class="card-header">
             ${pickupHtml}
             ${kanaHtml}
-            <h2 class="va-name">${va.name}</h2>
+            <h2 class="va-name">${escapeHtml(va.name)}</h2>
           </div>
           <div class="price-box">
             <div class="unit-price">${priceText}${ku100Badge}</div>
@@ -490,7 +578,7 @@
           </div>
         </div>
         <div class="card-actions">
-          <a href="${va.url}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>
+          ${urlBtn}
           ${xBtn}
         </div>
       </article>
@@ -498,6 +586,8 @@
   }
 
   function render() {
+    if (!isLoaded) return;
+
     const chars = parseInt(charCountInput.value, 10) || 0;
     let maxPrice = 0;
 
@@ -507,7 +597,6 @@
     } else {
       const budget = parseInt(budgetInput.value, 10) || 0;
       if (chars > 0) {
-        // 小数第1位まで切り捨てて逆算
         maxPrice = Math.floor((budget / chars) * 10) / 10;
         calcUnitPriceLabel.textContent = `${maxPrice}円以下`;
       } else {
@@ -521,11 +610,87 @@
         const p = va[currentMode];
         return p !== null && p <= maxPrice;
       })
-      .sort((a, b) => a.kana.localeCompare(b.kana, 'ja'));
+      .sort((a, b) => {
+        const ka = a.kana || a.name;
+        const kb = b.kana || b.name;
+        return ka.localeCompare(kb, 'ja');
+      });
 
     resultCount.textContent = `該当：${filtered.length}名（五十音順）`;
-    vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
-    pickupGrid.innerHTML = randomPickups.map(va => createCard(va, chars, true)).join('');
+
+    if (filtered.length === 0) {
+      vaGrid.innerHTML = `<div class="status-box">条件に一致する声優様が見つかりませんでした。上限単価や予算を上げてみてください。</div>`;
+    } else {
+      vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
+    }
+
+    if (randomPickups.length > 0) {
+      pickupSection.classList.remove('hidden');
+      pickupGrid.innerHTML = randomPickups.map(va => createCard(va, chars, true)).join('');
+    } else {
+      pickupSection.classList.add('hidden');
+      pickupGrid.innerHTML = '';
+    }
+  }
+
+  async function loadSheetData() {
+    try {
+      const res = await fetch(CSV_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const csvText = await res.text();
+      const rows = parseCSV(csvText);
+
+      if (rows.length < 2) throw new Error('データが空です');
+
+      const headers = rows[0].map(h => h.trim());
+      const idxName = findColIndex(headers, ['声優名', '名前']);
+      const idxMono = findColIndex(headers, ['モノラル']);
+      const idxBin = findColIndex(headers, ['バイノーラル']);
+      const idxUrl = findColIndex(headers, ['依頼関連ページ', '価格ページ', 'URL']);
+      const idxX = findColIndex(headers, ['Xアカウント', 'Twitter']);
+      const idxKana = findColIndex(headers, ['よみがな', '読み仮名', 'ふりがな', 'かな']);
+      const idxPickup = findColIndex(headers, ['ピックアップ', 'pickup', 'PickUp']);
+
+      if (idxName === -1) throw new Error('「声優名」列が見つかりません');
+
+      voiceActors = rows.slice(1)
+        .map(row => {
+          const name = (row[idxName] || '').trim();
+          if (!name) return null;
+
+          const monoRaw = idxMono !== -1 ? row[idxMono] : '';
+          const binRaw = idxBin !== -1 ? row[idxBin] : '';
+          const mono = parsePrice(monoRaw);
+          const binaural = parsePrice(binRaw);
+
+          // モノラルもバイノーラルも価格未登録なら一覧から除外
+          if (mono === null && binaural === null) return null;
+
+          return {
+            kana: idxKana !== -1 ? (row[idxKana] || '').trim() : '',
+            name,
+            mono,
+            binaural,
+            ku100: hasKU100(monoRaw) || hasKU100(binRaw),
+            url: idxUrl !== -1 ? (row[idxUrl] || '').trim() : '',
+            x: idxX !== -1 ? (row[idxX] || '').trim() : '',
+            pickup: idxPickup !== -1 ? isPickupFlag(row[idxPickup]) : false
+          };
+        })
+        .filter(Boolean);
+
+      // ○が付いた人だけランダムで最大3名を選出（0名ならピックアップ枠ごと非表示）
+      const flagged = voiceActors.filter(va => va.pickup);
+      randomPickups = flagged.length > 0 ? shuffle(flagged).slice(0, 3) : [];
+
+      isLoaded = true;
+      render();
+    } catch (err) {
+      resultCount.textContent = '読み込みエラー';
+      vaGrid.innerHTML = `<div class="status-box error">データの読み込みに失敗しました。時間をおいてページを再読み込みしてください。</div>`;
+      pickupSection.classList.add('hidden');
+      console.error(err);
+    }
   }
 
   // 検索モード切り替えタブ
@@ -560,7 +725,7 @@
   budgetInput.addEventListener('input', render);
   charCountInput.addEventListener('input', render);
 
-  render();
+  loadSheetData();
 </script>
 
 </body>
