@@ -203,7 +203,7 @@
     }
     .hidden { display: none; }
 
-    /* 件数・並び替えバー */
+    /* 件数・検索・並び替えバー */
     .meta-bar {
       display: flex;
       justify-content: space-between;
@@ -216,6 +216,27 @@
       color: var(--muted);
     }
     #resultCount { color: var(--text); }
+    .meta-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-input {
+      width: 210px;
+      padding: 6px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .keyword-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
     .sort-wrap {
       display: inline-flex;
       align-items: center;
@@ -500,13 +521,16 @@
 
   <div class="meta-bar">
     <span id="resultCount"></span>
-    <div class="sort-wrap">
-      <label for="sortOrder">並び替え：</label>
-      <select id="sortOrder" class="sort-select">
-        <option value="kana">五十音順</option>
-        <option value="priceAsc">単価が低い順</option>
-        <option value="priceDesc">単価が高い順</option>
-      </select>
+    <div class="meta-actions">
+      <input type="search" id="keywordInput" class="keyword-input" placeholder="声優名・よみで絞り込み">
+      <div class="sort-wrap">
+        <label for="sortOrder">並び替え：</label>
+        <select id="sortOrder" class="sort-select">
+          <option value="kana">五十音順</option>
+          <option value="priceAsc">単価が低い順</option>
+          <option value="priceDesc">単価が高い順</option>
+        </select>
+      </div>
     </div>
   </div>
 
@@ -551,6 +575,7 @@
   const budgetInput = document.getElementById('budgetInput');
   const calcUnitPriceLabel = document.getElementById('calcUnitPriceLabel');
   const charCountInput = document.getElementById('charCount');
+  const keywordInput = document.getElementById('keywordInput');
   const unitPriceGroup = document.getElementById('unitPriceGroup');
   const budgetGroup = document.getElementById('budgetGroup');
   const sortOrderSelect = document.getElementById('sortOrder');
@@ -727,6 +752,7 @@
     if (!isLoaded) return;
 
     const chars = parseNumberInput(charCountInput.value);
+    const keyword = keywordInput.value.trim().toLowerCase();
     let minPrice = 0;
     let maxPrice = 0;
 
@@ -765,7 +791,13 @@
     const filtered = voiceActors
       .filter(va => {
         const p = va[currentMode];
-        return p !== null && p >= minPrice && p <= maxPrice;
+        if (p === null || p < minPrice || p > maxPrice) return false;
+        if (keyword) {
+          const targetName = va.name.toLowerCase();
+          const targetKana = va.kana.toLowerCase();
+          if (!targetName.includes(keyword) && !targetKana.includes(keyword)) return false;
+        }
+        return true;
       })
       .sort((a, b) => {
         const ka = a.kana || a.name;
@@ -782,7 +814,7 @@
     resultCount.textContent = `該当：${filtered.length}名`;
 
     if (filtered.length === 0) {
-      vaGrid.innerHTML = `<div class="status-box">条件に一致する声優様が見つかりませんでした。単価の範囲や予算を調整してみてください。</div>`;
+      vaGrid.innerHTML = `<div class="status-box">条件に一致する声優様が見つかりませんでした。検索ワードや単価の範囲・予算を調整してみてください。</div>`;
     } else {
       vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
     }
@@ -898,6 +930,7 @@
 
   minPriceInput.addEventListener('input', render);
   maxPriceInput.addEventListener('input', render);
+  keywordInput.addEventListener('input', render);
   sortOrderSelect.addEventListener('change', render);
 
   // カンマ区切り入力（入力中もリアルタイムで整形・再計算）
