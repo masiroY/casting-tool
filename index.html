@@ -514,7 +514,7 @@
     <div class="status-box">読み込み中...</div>
   </div>
 
-  <!-- ランダム3名表示のピックアップ枠（○が1人以上いるときだけ表示） -->
+  <!-- ランダム3名表示のピックアップ枠（条件を満たす人が1人以上いるときだけ表示） -->
   <section id="pickupSection" class="pickup-section hidden">
     <div class="pickup-header">
       <span class="pickup-title">Pick Up! 宵之世舎おすすめの声優様</span>
@@ -537,7 +537,7 @@
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
 
   let voiceActors = [];
-  let randomPickups = [];
+  let shuffledPickups = [];
   let isLoaded = false;
 
   let currentMode = 'mono';
@@ -787,9 +787,14 @@
       vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
     }
 
-    if (randomPickups.length > 0) {
+    // ピックアップは、現在の収録形式の価格・URL・Xアカウントがすべて揃っている人のみ表示
+    const validPickups = shuffledPickups
+      .filter(va => va[currentMode] !== null && !isDashOnly(va.url) && !isDashOnly(va.x))
+      .slice(0, 3);
+
+    if (validPickups.length > 0) {
       pickupSection.classList.remove('hidden');
-      pickupGrid.innerHTML = randomPickups.map(va => createCard(va, chars, true)).join('');
+      pickupGrid.innerHTML = validPickups.map(va => createCard(va, chars, true)).join('');
     } else {
       pickupSection.classList.add('hidden');
       pickupGrid.innerHTML = '';
@@ -849,9 +854,9 @@
         })
         .filter(Boolean);
 
-      // ○が付いた人だけランダムで最大3名を選出（0名ならピックアップ枠ごと非表示）
+      // ○が付いた人をシャッフルして保持（表示時の絞り込みはrender()で実施）
       const flagged = voiceActors.filter(va => va.pickup);
-      randomPickups = flagged.length > 0 ? shuffle(flagged).slice(0, 3) : [];
+      shuffledPickups = flagged.length > 0 ? shuffle(flagged) : [];
 
       isLoaded = true;
       render();
