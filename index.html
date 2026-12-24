@@ -203,7 +203,7 @@
     }
     .hidden { display: none; }
 
-    /* 件数・検索・並び替えバー */
+    /* 件数・KU100絞り込み・検索・並び替えバー */
     .meta-bar {
       display: flex;
       justify-content: space-between;
@@ -221,6 +221,27 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+    }
+    .ku100-filter-btn {
+      padding: 6px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #0f766e;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ku100-filter-btn:hover {
+      border-color: #0f766e;
+      background: var(--secondary-soft);
+    }
+    .ku100-filter-btn.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
     }
     .keyword-input {
       width: 210px;
@@ -323,6 +344,12 @@
       color: var(--muted);
       margin: 0;
     }
+    .va-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .va-name {
       font-size: 1.25rem;
       font-weight: bold;
@@ -331,6 +358,17 @@
     }
     .detail-card .va-name {
       font-size: 1.45rem;
+    }
+    .ku100-badge {
+      display: inline-block;
+      background: #0f766e;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.4;
+      flex-shrink: 0;
     }
     .price-box {
       background: var(--secondary-soft);
@@ -359,17 +397,6 @@
       font-size: 1.15rem;
       font-weight: bold;
       color: #0f766e;
-    }
-    .ku100-badge {
-      display: inline-block;
-      background: #0f766e;
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: bold;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-left: 6px;
-      vertical-align: middle;
     }
     .estimate {
       font-size: 0.85rem;
@@ -549,6 +576,7 @@
   <div class="meta-bar">
     <span id="resultCount"></span>
     <div class="meta-actions">
+      <button type="button" id="ku100FilterBtn" class="ku100-filter-btn hidden">KU100</button>
       <input type="search" id="keywordInput" class="keyword-input" placeholder="声優名・よみで絞り込み">
       <div class="sort-wrap">
         <label for="sortOrder">並び替え：</label>
@@ -593,6 +621,7 @@
 
   let currentMode = 'mono';
   let currentSearchType = 'unit'; // 'unit' or 'budget'
+  let filterKu100Only = false;
 
   const minPriceInput = document.getElementById('minPrice');
   const maxPriceInput = document.getElementById('maxPrice');
@@ -603,6 +632,7 @@
   const calcUnitPriceLabel = document.getElementById('calcUnitPriceLabel');
   const charCountInput = document.getElementById('charCount');
   const keywordInput = document.getElementById('keywordInput');
+  const ku100FilterBtn = document.getElementById('ku100FilterBtn');
   const unitPriceGroup = document.getElementById('unitPriceGroup');
   const budgetGroup = document.getElementById('budgetGroup');
   const sortOrderSelect = document.getElementById('sortOrder');
@@ -745,7 +775,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  // 通常カード
+  // 通常カード（KU100バッジは名前の横に表示）
   function createCard(va, chars, isPickup = false) {
     const price = va[currentMode];
     const priceText = price !== null ? `${price}円 / 字` : '未確認 / 非対応';
@@ -762,10 +792,13 @@
           <div class="card-header">
             ${pickupHtml}
             ${kanaHtml}
-            <h2 class="va-name">${escapeHtml(va.name)}</h2>
+            <div class="va-name-row">
+              <h2 class="va-name">${escapeHtml(va.name)}</h2>
+              ${ku100Badge}
+            </div>
           </div>
           <div class="price-box">
-            <div class="unit-price">${priceText}${ku100Badge}</div>
+            <div class="unit-price">${priceText}</div>
             <div class="estimate">${estText}</div>
           </div>
         </div>
@@ -777,7 +810,7 @@
     `;
   }
 
-  // 検索時専用カード（モノラル・バイノーラルの単価と概算を1枚に表示）
+  // 検索時専用カード（モノラル・バイノーラルの単価と概算を1枚に表示、KU100バッジは名前の横）
   function createDetailCard(va, chars) {
     const monoText = va.mono !== null ? `${va.mono}円 / 字` : '未確認 / 非対応';
     const monoEst = va.mono !== null ? `概算：<strong>${formatYen(va.mono * chars)}</strong>` : '概算：―';
@@ -793,7 +826,10 @@
         <div>
           <div class="card-header">
             ${kanaHtml}
-            <h2 class="va-name">${escapeHtml(va.name)}</h2>
+            <div class="va-name-row">
+              <h2 class="va-name">${escapeHtml(va.name)}</h2>
+              ${ku100Badge}
+            </div>
           </div>
           <div class="dual-price-grid">
             <div class="price-box">
@@ -803,7 +839,7 @@
             </div>
             <div class="price-box">
               <div class="price-mode-label">バイノーラル（宅録）</div>
-              <div class="unit-price">${binText}${ku100Badge}</div>
+              <div class="unit-price">${binText}</div>
               <div class="estimate">${binEst}</div>
             </div>
           </div>
@@ -816,7 +852,7 @@
     `;
   }
 
-  // モノラル／バイノーラルボタンの緑色（active）表示制御
+  // モノラル／バイノーラルボタン・KU100ボタンの表示制御
   function updateModeButtons(isSearching) {
     modeButtons.forEach(btn => {
       if (isSearching) {
@@ -825,6 +861,10 @@
         btn.classList.toggle('active', btn.dataset.mode === currentMode);
       }
     });
+
+    const showKu100Btn = !isSearching && currentMode === 'binaural';
+    ku100FilterBtn.classList.toggle('hidden', !showKu100Btn);
+    ku100FilterBtn.classList.toggle('active', showKu100Btn && filterKu100Only);
   }
 
   function render() {
@@ -880,7 +920,9 @@
           return targetName.includes(keyword) || targetKana.includes(keyword);
         }
         const p = va[currentMode];
-        return p !== null && p >= minPrice && p <= maxPrice;
+        if (p === null || p < minPrice || p > maxPrice) return false;
+        if (currentMode === 'binaural' && filterKu100Only && !va.ku100) return false;
+        return true;
       })
       .sort((a, b) => {
         const ka = a.kana || a.name;
@@ -1011,11 +1053,20 @@
   modeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       currentMode = btn.dataset.mode;
+      if (currentMode !== 'binaural') {
+        filterKu100Only = false;
+      }
       if (keywordInput.value.trim().length > 0) {
         keywordInput.value = '';
       }
       render();
     });
+  });
+
+  // KU100絞り込みボタン
+  ku100FilterBtn.addEventListener('click', () => {
+    filterKu100Only = !filterKu100Only;
+    render();
   });
 
   minPriceInput.addEventListener('input', render);
