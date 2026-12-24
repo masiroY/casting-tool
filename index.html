@@ -299,6 +299,13 @@
       transform: translateY(-3px);
       box-shadow: var(--shadow-hover);
     }
+    /* 検索時専用ワイドカード */
+    .card.detail-card {
+      grid-column: 1 / -1;
+      max-width: 680px;
+      padding: 24px 26px;
+      border-left: 5px solid var(--secondary);
+    }
     .card-header { margin-bottom: 14px; }
     .pickup-badge {
       display: inline-block;
@@ -322,11 +329,31 @@
       margin: 0;
       color: var(--text);
     }
+    .detail-card .va-name {
+      font-size: 1.45rem;
+    }
     .price-box {
       background: var(--secondary-soft);
       padding: 12px 14px;
       border-radius: 12px;
       margin-bottom: 16px;
+    }
+    .dual-price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dual-price-grid .price-box {
+      margin-bottom: 0;
+      padding: 14px 16px;
+    }
+    .price-mode-label {
+      font-size: 0.76rem;
+      font-weight: bold;
+      color: #0f766e;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
     }
     .unit-price {
       font-size: 1.15rem;
@@ -579,6 +606,7 @@
   const unitPriceGroup = document.getElementById('unitPriceGroup');
   const budgetGroup = document.getElementById('budgetGroup');
   const sortOrderSelect = document.getElementById('sortOrder');
+  const modeButtons = document.querySelectorAll('.btn-toggle');
   const vaGrid = document.getElementById('vaGrid');
   const pickupSection = document.getElementById('pickupSection');
   const pickupGrid = document.getElementById('pickupGrid');
@@ -717,6 +745,7 @@
       .replace(/'/g, '&#39;');
   }
 
+  // 通常カード
   function createCard(va, chars, isPickup = false) {
     const price = va[currentMode];
     const priceText = price !== null ? `${price}円 / 字` : '未確認 / 非対応';
@@ -748,11 +777,65 @@
     `;
   }
 
+  // 検索時専用カード（モノラル・バイノーラルの単価と概算を1枚に表示）
+  function createDetailCard(va, chars) {
+    const monoText = va.mono !== null ? `${va.mono}円 / 字` : '未確認 / 非対応';
+    const monoEst = va.mono !== null ? `概算：<strong>${formatYen(va.mono * chars)}</strong>` : '概算：―';
+    const binText = va.binaural !== null ? `${va.binaural}円 / 字` : '未確認 / 非対応';
+    const binEst = va.binaural !== null ? `概算：<strong>${formatYen(va.binaural * chars)}</strong>` : '概算：―';
+    const ku100Badge = (va.binaural !== null && va.ku100) ? `<span class="ku100-badge">KU100</span>` : '';
+    const kanaHtml = va.kana ? `<p class="va-kana">${escapeHtml(va.kana)}</p>` : '';
+    const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
+    const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
+
+    return `
+      <article class="card detail-card">
+        <div>
+          <div class="card-header">
+            ${kanaHtml}
+            <h2 class="va-name">${escapeHtml(va.name)}</h2>
+          </div>
+          <div class="dual-price-grid">
+            <div class="price-box">
+              <div class="price-mode-label">モノラル（宅録）</div>
+              <div class="unit-price">${monoText}</div>
+              <div class="estimate">${monoEst}</div>
+            </div>
+            <div class="price-box">
+              <div class="price-mode-label">バイノーラル（宅録）</div>
+              <div class="unit-price">${binText}${ku100Badge}</div>
+              <div class="estimate">${binEst}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions">
+          ${urlBtn}
+          ${xBtn}
+        </div>
+      </article>
+    `;
+  }
+
+  // モノラル／バイノーラルボタンの緑色（active）表示制御
+  function updateModeButtons(isSearching) {
+    modeButtons.forEach(btn => {
+      if (isSearching) {
+        btn.classList.remove('active');
+      } else {
+        btn.classList.toggle('active', btn.dataset.mode === currentMode);
+      }
+    });
+  }
+
   function render() {
     if (!isLoaded) return;
 
     const chars = parseNumberInput(charCountInput.value);
     const keyword = keywordInput.value.trim().toLowerCase();
+    const isSearching = keyword.length > 0;
+
+    updateModeButtons(isSearching);
+
     let minPrice = 0;
     let maxPrice = 0;
 
@@ -790,23 +873,27 @@
 
     const filtered = voiceActors
       .filter(va => {
-        const p = va[currentMode];
-        if (p === null || p < minPrice || p > maxPrice) return false;
-        if (keyword) {
+        if (isSearching) {
+          // 検索時は単価範囲・形式を問わず名前・よみで全件から絞り込み
           const targetName = va.name.toLowerCase();
           const targetKana = va.kana.toLowerCase();
-          if (!targetName.includes(keyword) && !targetKana.includes(keyword)) return false;
+          return targetName.includes(keyword) || targetKana.includes(keyword);
         }
-        return true;
+        const p = va[currentMode];
+        return p !== null && p >= minPrice && p <= maxPrice;
       })
       .sort((a, b) => {
         const ka = a.kana || a.name;
         const kb = b.kana || b.name;
         if (sortOrder === 'priceAsc') {
-          return (a[currentMode] - b[currentMode]) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
+          const pa = a[currentMode] ?? Number.MAX_SAFE_INTEGER;
+          const pb = b[currentMode] ?? Number.MAX_SAFE_INTEGER;
+          return (pa - pb) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
         }
         if (sortOrder === 'priceDesc') {
-          return (b[currentMode] - a[currentMode]) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
+          const pa = a[currentMode] ?? -1;
+          const pb = b[currentMode] ?? -1;
+          return (pb - pa) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
         }
         return ka.localeCompare(kb, 'ja');
       });
@@ -815,6 +902,8 @@
 
     if (filtered.length === 0) {
       vaGrid.innerHTML = `<div class="status-box">条件に一致する声優様が見つかりませんでした。検索ワードや単価の範囲・予算を調整してみてください。</div>`;
+    } else if (isSearching) {
+      vaGrid.innerHTML = filtered.map(va => createDetailCard(va, chars)).join('');
     } else {
       vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
     }
@@ -918,12 +1007,13 @@
     });
   });
 
-  // 収録形式切り替え
-  document.querySelectorAll('.btn-toggle').forEach(btn => {
+  // 収録形式切り替え（検索中だった場合は検索をクリアして通常の絞り込みへ戻る）
+  modeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
       currentMode = btn.dataset.mode;
+      if (keywordInput.value.trim().length > 0) {
+        keywordInput.value = '';
+      }
       render();
     });
   });
@@ -931,6 +1021,7 @@
   minPriceInput.addEventListener('input', render);
   maxPriceInput.addEventListener('input', render);
   keywordInput.addEventListener('input', render);
+  keywordInput.addEventListener('search', render);
   sortOrderSelect.addEventListener('change', render);
 
   // カンマ区切り入力（入力中もリアルタイムで整形・再計算）
