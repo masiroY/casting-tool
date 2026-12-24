@@ -646,6 +646,11 @@
     return match ? parseFloat(match[0]) : null;
   }
 
+  function parseOrder(val) {
+    const num = parseNumberInput(val);
+    return num > 0 ? num : Number.MAX_SAFE_INTEGER;
+  }
+
   function hasKU100(val) {
     return val ? /ku\s*100/i.test(String(val)) : false;
   }
@@ -764,10 +769,10 @@
         const ka = a.kana || a.name;
         const kb = b.kana || b.name;
         if (sortOrder === 'priceAsc') {
-          return (a[currentMode] - b[currentMode]) || ka.localeCompare(kb, 'ja');
+          return (a[currentMode] - b[currentMode]) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
         }
         if (sortOrder === 'priceDesc') {
-          return (b[currentMode] - a[currentMode]) || ka.localeCompare(kb, 'ja');
+          return (b[currentMode] - a[currentMode]) || (a.order - b.order) || ka.localeCompare(kb, 'ja');
         }
         return ka.localeCompare(kb, 'ja');
       });
@@ -806,6 +811,7 @@
       const idxX = findColIndex(headers, ['Xアカウント', 'Twitter']);
       const idxKana = findColIndex(headers, ['よみがな', '読み仮名', 'ふりがな', 'かな']);
       const idxPickup = findColIndex(headers, ['ピックアップ', 'pickup', 'PickUp']);
+      const idxOrder = findColIndex(headers, ['最新順位', '順位']);
 
       if (idxName === -1) throw new Error('「声優名」列が見つかりません');
 
@@ -817,6 +823,7 @@
           const binRaw = idxBin !== -1 ? (row[idxBin] || '').trim() : '';
           const url = idxUrl !== -1 ? (row[idxUrl] || '').trim() : '';
           const x = idxX !== -1 ? (row[idxX] || '').trim() : '';
+          const order = idxOrder !== -1 ? parseOrder(row[idxOrder]) : Number.MAX_SAFE_INTEGER;
 
           // 声優名・読み仮名・モノラル・バイノーラル・料金ページ・Xアカウントがすべて埋まっている人のみ表示（"-"も埋まっている判定）
           if (!isFilled(name) || !isFilled(kana) || !isFilled(monoRaw) || !isFilled(binRaw) || !isFilled(url) || !isFilled(x)) {
@@ -834,6 +841,7 @@
             ku100: hasKU100(monoRaw) || hasKU100(binRaw),
             url,
             x,
+            order,
             pickup: idxPickup !== -1 ? isPickupFlag(row[idxPickup]) : false
           };
         })
