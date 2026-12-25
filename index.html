@@ -463,18 +463,19 @@
       border: 1.5px solid #d8c6f7;
       border-top: 5px solid #7c4dff;
       border-radius: 22px;
-      padding: 30px 28px 26px;
+      padding: 30px 20px 26px;
       margin: 40px auto 0;
       box-shadow: 0 8px 28px rgba(109, 63, 196, 0.12);
       text-align: center;
     }
     .promo-heading {
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
-      font-size: 1.45rem;
+      font-size: clamp(1.05rem, 5vw, 1.45rem);
       font-weight: bold;
       color: #4c238f;
       margin: 0 0 18px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
     .promo-desc {
       margin: 0 0 14px;
