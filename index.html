@@ -707,6 +707,7 @@
 
 <script>
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
+  const CACHE_KEY = "va_estimate_tool_csv_v1";
 
   let voiceActors = [];
   let shuffledPickups = [];
@@ -1057,69 +1058,97 @@
     }
   }
 
+  // CSVテキストをパースして画面に反映する共通処理
+  function applyCsvText(csvText) {
+    const rows = parseCSV(csvText);
+    if (rows.length < 2) throw new Error('データが空です');
+
+    const headers = rows[0].map(h => h.trim());
+    const idxName = findColIndex(headers, ['声優名', '名前']);
+    const idxMono = findColIndex(headers, ['モノラル']);
+    const idxBin = findColIndex(headers, ['バイノーラル']);
+    const idxUrl = findColIndex(headers, ['依頼関連ページ', '価格ページ', '料金ページ', 'URL']);
+    const idxX = findColIndex(headers, ['Xアカウント', 'Twitter']);
+    const idxKana = findColIndex(headers, ['よみがな', '読み仮名', 'ふりがな', 'かな']);
+    const idxPickup = findColIndex(headers, ['ピックアップ', 'pickup', 'PickUp']);
+    const idxOrder = findColIndex(headers, ['最新順位', '順位']);
+
+    if (idxName === -1) throw new Error('「声優名」列が見つかりません');
+
+    voiceActors = rows.slice(1)
+      .map(row => {
+        const name = (row[idxName] || '').trim();
+        const kana = idxKana !== -1 ? (row[idxKana] || '').trim() : '';
+        const monoRaw = idxMono !== -1 ? (row[idxMono] || '').trim() : '';
+        const binRaw = idxBin !== -1 ? (row[idxBin] || '').trim() : '';
+        const url = idxUrl !== -1 ? (row[idxUrl] || '').trim() : '';
+        const x = idxX !== -1 ? (row[idxX] || '').trim() : '';
+        const order = idxOrder !== -1 ? parseOrder(row[idxOrder]) : Number.MAX_SAFE_INTEGER;
+
+        // 声優名・読み仮名・モノラル・バイノーラル・料金ページ・Xアカウントがすべて埋まっている人のみ表示（"-"も埋まっている判定）
+        if (!isFilled(name) || !isFilled(kana) || !isFilled(monoRaw) || !isFilled(binRaw) || !isFilled(url) || !isFilled(x)) {
+          return null;
+        }
+
+        const mono = parsePrice(monoRaw);
+        const binaural = parsePrice(binRaw);
+
+        return {
+          kana,
+          name,
+          mono,
+          binaural,
+          ku100: hasKU100(monoRaw) || hasKU100(binRaw),
+          url,
+          x,
+          order,
+          pickup: idxPickup !== -1 ? isPickupFlag(row[idxPickup]) : false
+        };
+      })
+      .filter(Boolean);
+
+    // ○が付いた人をシャッフルして保持（表示時の絞り込みはrender()で実施）
+    const flagged = voiceActors.filter(va => va.pickup);
+    shuffledPickups = flagged.length > 0 ? shuffle(flagged) : [];
+
+    isLoaded = true;
+    render();
+  }
+
   async function loadSheetData() {
+    let cachedCsv = null;
+
+    // 1. まずlocalStorageにキャッシュがあれば即表示（2回目以降は爆速）
+    try {
+      cachedCsv = localStorage.getItem(CACHE_KEY);
+      if (cachedCsv) {
+        applyCsvText(cachedCsv);
+      }
+    } catch (e) {
+      // プライベートブラウズ等でlocalStorageが使えない場合は無視して通常読み込みへ
+    }
+
+    // 2. 裏側で最新のCSVを取得し、更新があれば静かに差し替えてキャッシュも更新
     try {
       const res = await fetch(CSV_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const csvText = await res.text();
-      const rows = parseCSV(csvText);
+      const latestCsv = await res.text();
 
-      if (rows.length < 2) throw new Error('データが空です');
-
-      const headers = rows[0].map(h => h.trim());
-      const idxName = findColIndex(headers, ['声優名', '名前']);
-      const idxMono = findColIndex(headers, ['モノラル']);
-      const idxBin = findColIndex(headers, ['バイノーラル']);
-      const idxUrl = findColIndex(headers, ['依頼関連ページ', '価格ページ', '料金ページ', 'URL']);
-      const idxX = findColIndex(headers, ['Xアカウント', 'Twitter']);
-      const idxKana = findColIndex(headers, ['よみがな', '読み仮名', 'ふりがな', 'かな']);
-      const idxPickup = findColIndex(headers, ['ピックアップ', 'pickup', 'PickUp']);
-      const idxOrder = findColIndex(headers, ['最新順位', '順位']);
-
-      if (idxName === -1) throw new Error('「声優名」列が見つかりません');
-
-      voiceActors = rows.slice(1)
-        .map(row => {
-          const name = (row[idxName] || '').trim();
-          const kana = idxKana !== -1 ? (row[idxKana] || '').trim() : '';
-          const monoRaw = idxMono !== -1 ? (row[idxMono] || '').trim() : '';
-          const binRaw = idxBin !== -1 ? (row[idxBin] || '').trim() : '';
-          const url = idxUrl !== -1 ? (row[idxUrl] || '').trim() : '';
-          const x = idxX !== -1 ? (row[idxX] || '').trim() : '';
-          const order = idxOrder !== -1 ? parseOrder(row[idxOrder]) : Number.MAX_SAFE_INTEGER;
-
-          // 声優名・読み仮名・モノラル・バイノーラル・料金ページ・Xアカウントがすべて埋まっている人のみ表示（"-"も埋まっている判定）
-          if (!isFilled(name) || !isFilled(kana) || !isFilled(monoRaw) || !isFilled(binRaw) || !isFilled(url) || !isFilled(x)) {
-            return null;
-          }
-
-          const mono = parsePrice(monoRaw);
-          const binaural = parsePrice(binRaw);
-
-          return {
-            kana,
-            name,
-            mono,
-            binaural,
-            ku100: hasKU100(monoRaw) || hasKU100(binRaw),
-            url,
-            x,
-            order,
-            pickup: idxPickup !== -1 ? isPickupFlag(row[idxPickup]) : false
-          };
-        })
-        .filter(Boolean);
-
-      // ○が付いた人をシャッフルして保持（表示時の絞り込みはrender()で実施）
-      const flagged = voiceActors.filter(va => va.pickup);
-      shuffledPickups = flagged.length > 0 ? shuffle(flagged) : [];
-
-      isLoaded = true;
-      render();
+      if (latestCsv !== cachedCsv) {
+        applyCsvText(latestCsv);
+        try {
+          localStorage.setItem(CACHE_KEY, latestCsv);
+        } catch (e) {
+          // 容量超過などの場合は無視
+        }
+      }
     } catch (err) {
-      resultCount.textContent = '読み込みエラー';
-      vaGrid.innerHTML = `<div class="status-box error">データの読み込みに失敗しました。時間をおいてページを再読み込みしてください。</div>`;
-      pickupSection.classList.add('hidden');
+      // キャッシュから既に表示できている場合はエラー画面にしない
+      if (!isLoaded) {
+        resultCount.textContent = '読み込みエラー';
+        vaGrid.innerHTML = `<div class="status-box error">データの読み込みに失敗しました。時間をおいてページを再読み込みしてください。</div>`;
+        pickupSection.classList.add('hidden');
+      }
       console.error(err);
     }
   }
