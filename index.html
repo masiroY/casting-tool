@@ -33,6 +33,10 @@
     }
     .container { max-width: 1020px; margin: 0 auto; }
 
+    /* スマホのみ改行用クラス */
+    .sp-br { display: none; }
+    .nowrap { white-space: nowrap; }
+
     /* ヘッダー */
     header {
       background: var(--card);
@@ -554,7 +558,7 @@
     /* フッター */
     footer {
       margin-top: 24px;
-      padding: 12px 20px 20px;
+      padding: 12px 12px 20px;
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
@@ -566,6 +570,17 @@
       font-weight: bold;
     }
     footer a:hover { text-decoration: underline; }
+
+    /* スマホ幅での改行・文字サイズ最適化 */
+    @media (max-width: 600px) {
+      .sp-br { display: inline; }
+      .promo-desc { font-size: 0.88rem; }
+      .promo-whisper {
+        font-size: 0.76rem;
+        padding: 10px 12px;
+      }
+      footer { font-size: 0.78rem; }
+    }
   </style>
 </head>
 <body>
@@ -667,13 +682,13 @@
   <section class="promo-card">
     <h2 class="promo-heading">営業かけさせていただきますわ～</h2>
     <p class="promo-desc">
-      声優様はこの人に決めた！……でも、肝心の台本はどうしよう！？ってお方！<br>
-      <strong>シナリオライターであるわたくし、真白よぞらがいましてよ～！</strong><br>
-      成人向け音声作品はもちろん、様々な台本をお書きしますわ！
+      声優様はこの人に決めた！<br class="sp-br">……でも、肝心の台本はどうしよう！？ってお方！<br>
+      <strong>シナリオライターであるわたくし、<br class="sp-br">真白よぞらがいましてよ～！</strong><br>
+      成人向け音声作品はもちろん、<br class="sp-br">様々な台本をお書きしますわ！
     </p>
     <p class="promo-whisper">
       ここだけの話……<br>
-      「概算チェックツールでキャスティングした！」と一声くだされば<br>
+      「概算チェックツールでキャスティングした！」<br class="sp-br">と一声くだされば<br>
       すっこーしだけサービスさせていただきますわ～！
     </p>
     <p class="promo-closing">詳しくはポートフォリオをご覧あそばせ</p>
@@ -685,7 +700,7 @@
   </section>
 
   <footer>
-    <p>掲載内容の修正・削除をご希望の声優様は、お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。速やかに対応いたします。</p>
+    <p>掲載内容の修正・削除をご希望の声優様は、<br class="sp-br">お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="nowrap">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。<br class="sp-br"><span class="nowrap">速やかに対応いたします。</span></p>
     <p>&copy; 宵之世舎</p>
   </footer>
 </div>
