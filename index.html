@@ -457,68 +457,54 @@
       border-radius: 999px;
     }
 
-    /* 制作者・シナリオライター紹介枠 */
+    /* 制作者・シナリオライター紹介枠（真白よぞらカラー：紫系） */
     .promo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: 20px;
-      padding: 24px 28px;
+      background: linear-gradient(160deg, #faf7ff 0%, #f3ecff 52%, #ffffff 100%);
+      border: 1.5px solid #d8c6f7;
+      border-top: 5px solid #7c4dff;
+      border-radius: 22px;
+      padding: 30px 28px 26px;
       margin: 40px auto 0;
-      box-shadow: var(--shadow);
-      text-align: left;
+      box-shadow: 0 8px 28px rgba(109, 63, 196, 0.12);
+      text-align: center;
     }
-    .promo-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .promo-title-wrap {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .promo-role {
-      font-size: 0.8rem;
+    .promo-heading {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      font-size: 1.45rem;
       font-weight: bold;
-      color: var(--muted);
-    }
-    .promo-name {
-      font-size: 1.25rem;
-      font-weight: bold;
-      color: var(--text);
-      margin: 0;
-    }
-    .promo-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--secondary-soft);
-      color: #0f766e;
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .promo-status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--secondary);
+      color: #4c238f;
+      margin: 0 0 18px;
+      letter-spacing: 0.04em;
     }
     .promo-desc {
-      margin: 0 0 18px;
-      font-size: 0.88rem;
-      color: #475569;
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: #3f3159;
+      line-height: 1.85;
+    }
+    .promo-desc strong {
+      color: #5b2cb0;
+    }
+    .promo-whisper {
+      display: inline-block;
+      margin: 6px auto 16px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed #b79ced;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #6b4ea3;
       line-height: 1.7;
+    }
+    .promo-closing {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      font-weight: bold;
+      color: #4c238f;
     }
     .promo-links {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
     }
@@ -527,30 +513,32 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: bold;
       text-decoration: none;
       transition: all 0.2s;
     }
     .promo-btn.primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #7c4dff 0%, #5e35b1 100%);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(103, 58, 183, 0.24);
     }
     .promo-btn.primary:hover {
-      background: var(--primary-hover);
+      background: linear-gradient(135deg, #6d3ef5 0%, #512da8 100%);
       text-decoration: none;
       transform: translateY(-1px);
     }
     .promo-btn.outline {
       background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: #5b2cb0;
+      border: 1px solid #cdb7f2;
     }
     .promo-btn.outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: #7c4dff;
+      color: #4c238f;
+      background: #faf7ff;
       text-decoration: none;
       transform: translateY(-1px);
     }
@@ -558,7 +546,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--primary);
+      background: #7c4dff;
       display: inline-block;
     }
 
@@ -674,20 +662,20 @@
     <div id="pickupGrid" class="grid" style="margin-bottom: 0;"></div>
   </section>
 
-  <!-- 制作者・シナリオライター紹介枠 -->
+  <!-- 制作者・シナリオライター紹介枠（真白よぞら仕様） -->
   <section class="promo-card">
-    <div class="promo-head">
-      <div class="promo-title-wrap">
-        <span class="promo-role">真白よぞらからのお知らせ</span>
-        <h2 class="promo-name">コマーシャルですわ～</h2>
-      </div>
-      <span class="promo-status">ご依頼受付中</span>
-    </div>
+    <h2 class="promo-heading">営業かけさせていただきますわ～</h2>
     <p class="promo-desc">
       声優様はこの人に決めた！……でも、肝心の台本はどうしよう！？ってお方！<br>
-      <strong>わたくし（シナリオライター・真白よぞら）がいましてよ～</strong><br>
-      成人向け音声ドラマ・ASMR台本の執筆はもちろん、企画・プロット・校正まで丸っとお手伝いいたしますわ。ぜひポートフォリオも覗いてみてくださいまし！
+      <strong>シナリオライターであるわたくし、真白よぞらがいましてよ～！</strong><br>
+      成人向け音声作品はもちろん、様々な台本をお書きしますわ！
     </p>
+    <p class="promo-whisper">
+      ここだけの話……<br>
+      「概算チェックツールでキャスティングした！」と一声くだされば<br>
+      すっこーしだけサービスさせていただきますわ～！
+    </p>
+    <p class="promo-closing">詳しくはポートフォリオをご覧あそばせ</p>
     <div class="promo-links">
       <a href="https://masiroy.github.io/portfolio/" target="_blank" rel="noopener" class="promo-btn primary">ポートフォリオを見にいく</a>
       <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="promo-btn outline">X（@yozora_40）</a>
