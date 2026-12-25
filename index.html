@@ -457,12 +457,117 @@
       border-radius: 999px;
     }
 
+    /* 制作者・シナリオライターPRカード */
+    .promo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin: 40px auto 0;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .promo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .promo-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .promo-role {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--muted);
+    }
+    .promo-name {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--text);
+      margin: 0;
+    }
+    .promo-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--secondary-soft);
+      color: #0f766e;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .promo-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+    }
+    .promo-desc {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .promo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .promo-btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .promo-btn.primary:hover {
+      background: var(--primary-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .promo-btn.outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .promo-btn.outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .promo-btn .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
     /* フッター */
     footer {
-      margin-top: 36px;
-      padding: 20px;
+      margin-top: 24px;
+      padding: 12px 20px 20px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
     footer p { margin: 6px 0; }
@@ -472,38 +577,6 @@
       font-weight: bold;
     }
     footer a:hover { text-decoration: underline; }
-    .circle-link-wrap {
-      margin: 14px 0 10px;
-    }
-    .circle-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      text-decoration: none;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: all 0.2s;
-    }
-    .circle-link-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(255, 92, 119, 0.14);
-    }
-    .circle-link-btn .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
-    }
   </style>
 </head>
 <body>
@@ -601,13 +674,28 @@
     <div id="pickupGrid" class="grid" style="margin-bottom: 0;"></div>
   </section>
 
+  <!-- 制作者・シナリオライター紹介枠 -->
+  <section class="promo-card">
+    <div class="promo-head">
+      <div class="promo-title-wrap">
+        <span class="promo-role">シナリオライター</span>
+        <h2 class="promo-name">真白よぞら</h2>
+      </div>
+      <span class="promo-status">ご依頼受付中</span>
+    </div>
+    <p class="promo-desc">
+      キャストと予算の目処が立ったら、次は台本づくりもお手伝いできます。<br>
+      成人向け音声ドラマ・ASMR台本を中心に、企画・プロット・執筆・校正まで対応しております。お気軽にご相談ください。
+    </p>
+    <div class="promo-links">
+      <a href="https://lit.link/yozoramashiro" target="_blank" rel="noopener" class="promo-btn primary">ポートフォリオ・ご依頼詳細</a>
+      <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="promo-btn outline">X（@yozora_40）</a>
+      <a href="https://ci-en.dlsite.com/creator/30233" target="_blank" rel="noopener" class="promo-btn outline"><span class="dot"></span>制作サークル：宵之世舎（Ci-en）</a>
+    </div>
+  </section>
+
   <footer>
     <p>掲載内容の修正・削除をご希望の声優様は、お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。速やかに対応いたします。</p>
-    <div class="circle-link-wrap">
-      <a href="https://ci-en.dlsite.com/creator/30233" target="_blank" rel="noopener" class="circle-link-btn">
-        <span class="dot"></span>制作・管理：宵之世舎（Ci-en）
-      </a>
-    </div>
     <p>&copy; 宵之世舎</p>
   </footer>
 </div>
