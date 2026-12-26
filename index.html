@@ -4,7 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>キャスぽん | 成人向け音声作品サークル主向け・概算チェックツール</title>
+  <title>ボイみつ | 成人向け音声作品サークル主向け・概算チェックツール</title>
+
+  <!-- OGP / SNSシェア用サムネイル設定 -->
+  <meta property="og:title" content="ボイみつ | 成人向け音声作品サークル主向け・概算チェックツール">
+  <meta property="og:description" content="音声作品を作りたい！でもキャラクターボイスどうしよう……。そんなときは「ボイみつ」でザックリみつもろっ！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://masiroy.github.io/casting-tool/">
+  <meta property="og:image" content="https://masiroy.github.io/casting-tool/%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ボイみつ | 成人向け音声作品サークル主向け・概算チェックツール">
+  <meta name="twitter:description" content="音声作品を作りたい！でもキャラクターボイスどうしよう……。そんなときは「ボイみつ」でザックリみつもろっ！">
+  <meta name="twitter:image" content="https://masiroy.github.io/casting-tool/%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -93,11 +105,15 @@
       color: var(--text);
       line-height: 1.7;
     }
-    .catchcopy .pon {
-      color: var(--primary);
+    /* 「ボイ」「みつ」のロゴカラー強調 */
+    .catchcopy .logo-accent {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff5c8a 55%, #ff8e72 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       font-weight: 900;
-      background: linear-gradient(transparent 62%, #ffe3ec 62%);
-      padding: 0 4px;
+      font-size: 1.12em;
+      padding: 0 1px;
     }
     .lead-text {
       margin: 0 auto 20px;
@@ -687,7 +703,7 @@
       .sp-br { display: inline; }
       header { padding: 26px 18px 22px; }
       .catchcopy {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         padding: 10px 14px;
       }
       .notice-box {
@@ -710,8 +726,8 @@
   <header>
     <span class="project-by">Project by 宵之世舎</span>
     <div class="logo-wrap">
-      <!-- キャスぽん オリジナルSVGタイトルロゴ -->
-      <svg class="site-logo" viewBox="0 0 360 96" role="img" aria-label="キャスぽん" xmlns="http://www.w3.org/2000/svg">
+      <!-- ボイみつ オリジナルSVGタイトルロゴ -->
+      <svg class="site-logo" viewBox="0 0 360 96" role="img" aria-label="ボイみつ" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ff6b9d"/>
@@ -724,11 +740,11 @@
           </linearGradient>
         </defs>
         <!-- キラッとアクセント -->
-        <path d="M90 14 L92.5 21 L99.5 23.5 L92.5 26 L90 33 L87.5 26 L80.5 23.5 L87.5 21 Z" fill="#ffd23f"/>
-        <circle cx="332" cy="22" r="5" fill="#ffd23f"/>
-        <circle cx="342" cy="36" r="3" fill="#00c4b4"/>
+        <path d="M98 14 L100.5 21 L107.5 23.5 L100.5 26 L98 33 L95.5 26 L88.5 23.5 L95.5 21 Z" fill="#ffd23f"/>
+        <circle cx="322" cy="20" r="5" fill="#ffd23f"/>
+        <circle cx="332" cy="34" r="3" fill="#00c4b4"/>
         <!-- ぷっくりマイクアイコン -->
-        <g transform="translate(18, 12)">
+        <g transform="translate(26, 12)">
           <circle cx="36" cy="36" r="33" fill="url(#micGrad)" stroke="#ffffff" stroke-width="4"/>
           <rect x="27" y="16" width="18" height="27" rx="9" fill="#ffffff"/>
           <line x1="31" y1="24" x2="41" y2="24" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
@@ -738,7 +754,7 @@
           <line x1="28" y1="57" x2="44" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
         </g>
         <!-- タイトル文字（白フチ＋グラデ） -->
-        <text x="100" y="64"
+        <text x="112" y="64"
               font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
               font-size="48"
               font-weight="900"
@@ -746,19 +762,19 @@
               fill="none"
               stroke="#ffffff"
               stroke-width="10"
-              stroke-linejoin="round">キャスぽん</text>
-        <text x="100" y="64"
+              stroke-linejoin="round">ボイみつ</text>
+        <text x="112" y="64"
               font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
               font-size="48"
               font-weight="900"
               letter-spacing="2"
-              fill="url(#logoGrad)">キャスぽん</text>
+              fill="url(#logoGrad)">ボイみつ</text>
       </svg>
     </div>
 
     <p class="catchcopy">
-      音声作品を作りたい！<br class="sp-br">でもキャスティングどうしよう……。<br>
-      そんなときはこのツールで<br class="sp-br"><span class="pon">ぽんっと解決！</span>
+      音声作品を作りたい！ <br class="sp-br">でもキャラクター<span class="logo-accent">ボイ</span>スどうしよう……。<br>
+      そんなときはこのツールで<br class="sp-br">ザックリ<span class="logo-accent">みつ</span>もろっ！
     </p>
 
     <p class="lead-text">
@@ -860,7 +876,7 @@
     </p>
     <p class="promo-whisper">
       ここだけの話……<br>
-      「キャスぽんでキャスティングした！」<br class="sp-br">と一声くだされば<br>
+      「ボイみつでキャスティングした！」<br class="sp-br">と一声くだされば<br>
       すっこーしだけサービスさせていただきますわ～！
     </p>
     <p class="promo-closing">✦ 詳しくはポートフォリオをご覧あそばせ ✦</p>
