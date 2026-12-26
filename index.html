@@ -4,32 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>成人向け音声作品サークル主向け！概算チェックツール！ | Project by 宵之世舎</title>
+  <title>キャスぽん | 成人向け音声作品サークル主向け・概算チェックツール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #fff8fa;
       --card: #ffffff;
-      --primary: #ff5c77;
-      --primary-hover: #e84662;
-      --secondary: #00b8a9;
-      --secondary-soft: #e6f7f5;
-      --accent: #fff3cd;
-      --accent-border: #ffe08a;
-      --accent-text: #856404;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+      --primary: #ff5c8a;
+      --primary-dark: #e03e6d;
+      --primary-hover: #ff4278;
+      --secondary: #00c4b4;
+      --secondary-dark: #00998d;
+      --secondary-soft: #e6f9f7;
+      --accent: #fff4b8;
+      --accent-border: #ffd95c;
+      --accent-text: #8a6200;
+      --text: #2a2438;
+      --muted: #6e6782;
+      --border: #f0e4ec;
+      --shadow: 0 6px 20px rgba(255, 92, 138, 0.08), 0 2px 6px rgba(42, 36, 56, 0.04);
+      --shadow-hover: 0 12px 28px rgba(255, 92, 138, 0.14), 0 4px 10px rgba(42, 36, 56, 0.06);
     }
     * { box-sizing: border-box; }
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #fff5f7 0%, #f6f8fb 280px, #f6f8fb 100%);
+      font-family: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(#ffd6e3 1.4px, transparent 1.4px),
+        radial-gradient(#d6f5f2 1.4px, #fff8fa 1.4px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
       color: var(--text);
       margin: 0;
-      padding: 28px 20px 48px;
-      line-height: 1.6;
+      padding: 28px 18px 48px;
+      line-height: 1.65;
     }
     .container { max-width: 1020px; margin: 0 auto; }
 
@@ -37,46 +47,75 @@
     .sp-br { display: none; }
     .nowrap { white-space: nowrap; }
 
-    /* ヘッダー */
+    /* ヘッダー（ロゴ＆キャッチコピー） */
     header {
       background: var(--card);
-      border-radius: 20px;
-      padding: 28px;
+      border-radius: 26px;
+      padding: 32px 28px 26px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      border-top: 5px solid var(--primary);
+      border: 2px solid #ffe2ec;
+      border-top: 6px solid var(--primary);
+      text-align: center;
     }
     .project-by {
       display: inline-block;
-      background: #fff0f3;
+      background: #fff0f5;
       color: var(--primary);
+      border: 1.5px solid #ffd1e0;
       border-radius: 999px;
-      padding: 3px 12px;
+      padding: 3px 14px;
       font-size: 0.78rem;
-      font-weight: bold;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
     }
-    header h1 {
-      margin: 0 0 12px;
-      font-size: 1.5rem;
-      line-height: 1.35;
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 14px;
+    }
+    .site-logo {
+      width: min(100%, 340px);
+      height: auto;
+      display: block;
+    }
+    .catchcopy {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff5f8 0%, #f0fcfb 100%);
+      border: 2px dashed #ffb8cf;
+      border-radius: 18px;
+      padding: 12px 22px;
+      margin: 0 auto 18px;
+      font-size: 1.02rem;
+      font-weight: 700;
       color: var(--text);
+      line-height: 1.65;
+    }
+    .catchcopy .pon {
+      color: var(--primary);
+      font-weight: 800;
+      background: linear-gradient(transparent 62%, #ffe3ec 62%);
+      padding: 0 3px;
     }
     .lead-text {
-      margin: 0 0 16px;
-      font-size: 0.95rem;
+      margin: 0 auto 16px;
+      max-width: 720px;
+      font-size: 0.92rem;
       color: var(--text);
+      font-weight: 500;
     }
     .notice-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--secondary);
+      background: #faf7fa;
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--secondary);
       padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      color: #475569;
+      border-radius: 14px;
+      font-size: 0.81rem;
+      color: #554e66;
       margin: 0;
+      text-align: left;
     }
     .notice-box p {
       margin: 4px 0;
@@ -85,27 +124,27 @@
     /* コントロールパネル */
     .controls-wrapper {
       background: var(--card);
-      border-radius: 20px;
+      border-radius: 26px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 2px solid #ffe2ec;
     }
     .search-tabs {
       display: flex;
-      background: #f1f5f9;
-      padding: 6px;
-      gap: 6px;
+      background: #fff0f5;
+      padding: 7px;
+      gap: 7px;
     }
     .search-tab {
       flex: 1;
-      padding: 11px;
+      padding: 12px;
       border: none;
-      border-radius: 14px;
+      border-radius: 18px;
       background: transparent;
       font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: bold;
+      font-size: 0.95rem;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       transition: all 0.2s;
@@ -113,7 +152,7 @@
     .search-tab.active {
       color: var(--primary);
       background: #fff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 3px 0 #ffd1e0, 0 4px 10px rgba(255, 92, 138, 0.12);
     }
     .controls {
       padding: 22px 24px;
@@ -124,8 +163,8 @@
     }
     .control-group label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: bold;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 8px;
       color: var(--text);
     }
@@ -142,36 +181,43 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 2px;
+      font-weight: 700;
     }
     .btn-group { display: flex; gap: 8px; }
     .btn-toggle {
       flex: 1;
       padding: 10px 12px;
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       background: #fff;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       font-family: inherit;
       font-size: 0.88rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--muted);
+      box-shadow: 0 3px 0 var(--border);
       transition: all 0.15s;
+    }
+    .btn-toggle:hover {
+      border-color: var(--secondary);
+      color: var(--secondary-dark);
     }
     .btn-toggle.active {
       background: var(--secondary);
       border-color: var(--secondary);
       color: #fff;
+      box-shadow: 0 3px 0 var(--secondary-dark);
     }
     input[type="text"], input[type="range"] { width: 100%; }
     input[type="text"].num-input {
       padding: 10px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
       font-family: inherit;
       font-size: 1rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--text);
-      background: #f8fafc;
+      background: #fff9fb;
       transition: border-color 0.15s, background 0.15s;
     }
     input[type="text"].num-input:focus {
@@ -185,23 +231,24 @@
     }
     .range-val {
       display: inline-block;
-      background: #fff0f3;
+      background: #fff0f5;
       color: var(--primary);
       padding: 1px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: bold;
+      font-weight: 700;
       margin-left: 6px;
     }
     .calc-result {
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 6px;
+      font-weight: 700;
     }
     .calc-result strong {
-      background: #fff0f3;
+      background: #fff0f5;
       color: var(--primary);
-      padding: 1px 8px;
+      padding: 1px 9px;
       border-radius: 999px;
       font-size: 0.86rem;
     }
@@ -216,10 +263,16 @@
       gap: 10px;
       margin-bottom: 14px;
       font-size: 0.9rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--muted);
     }
-    #resultCount { color: var(--text); }
+    #resultCount {
+      color: var(--text);
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #ffe2ec;
+    }
     .meta-actions {
       display: flex;
       align-items: center;
@@ -227,34 +280,37 @@
       gap: 10px;
     }
     .ku100-filter-btn {
-      padding: 6px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      padding: 6px 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       background: #fff;
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: bold;
-      color: #0f766e;
+      font-weight: 700;
+      color: #008c80;
       cursor: pointer;
+      box-shadow: 0 2px 0 var(--border);
       transition: all 0.15s;
     }
     .ku100-filter-btn:hover {
-      border-color: #0f766e;
+      border-color: var(--secondary);
       background: var(--secondary-soft);
     }
     .ku100-filter-btn.active {
-      background: #0f766e;
-      border-color: #0f766e;
+      background: var(--secondary);
+      border-color: var(--secondary);
       color: #fff;
+      box-shadow: 0 2px 0 var(--secondary-dark);
     }
     .keyword-input {
       width: 210px;
-      padding: 6px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      padding: 7px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       background: #fff;
       font-family: inherit;
       font-size: 0.84rem;
+      font-weight: 500;
       color: var(--text);
       transition: border-color 0.15s;
     }
@@ -265,17 +321,17 @@
     .sort-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 0.84rem;
     }
     .sort-select {
-      padding: 6px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      padding: 7px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       background: #fff;
       font-family: inherit;
       font-size: 0.84rem;
-      font-weight: bold;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
       transition: border-color 0.15s;
@@ -288,12 +344,13 @@
     /* 読み込み・エラー表示 */
     .status-box {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
       padding: 28px;
       text-align: center;
       color: var(--muted);
       font-size: 0.92rem;
+      font-weight: 700;
       grid-column: 1 / -1;
     }
     .status-box.error {
@@ -311,17 +368,17 @@
     }
     .card {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid var(--border);
+      border: 2px solid #f7e6ee;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
     }
     /* 検索時専用ワイドカード */
@@ -329,7 +386,7 @@
       grid-column: 1 / -1;
       max-width: 680px;
       padding: 24px 26px;
-      border-left: 5px solid var(--secondary);
+      border-left: 6px solid var(--secondary);
     }
     .card-header { margin-bottom: 14px; }
     .pickup-badge {
@@ -337,16 +394,17 @@
       font-size: 0.72rem;
       background: var(--accent);
       color: var(--accent-text);
-      border: 1px solid var(--accent-border);
+      border: 1.5px solid var(--accent-border);
       padding: 2px 10px;
       border-radius: 999px;
-      font-weight: bold;
+      font-weight: 800;
       margin-bottom: 6px;
     }
     .va-kana {
       font-size: 0.75rem;
       color: var(--muted);
       margin: 0;
+      font-weight: 700;
     }
     .va-name-row {
       display: flex;
@@ -356,7 +414,7 @@
     }
     .va-name {
       font-size: 1.25rem;
-      font-weight: bold;
+      font-weight: 800;
       margin: 0;
       color: var(--text);
     }
@@ -365,19 +423,19 @@
     }
     .ku100-badge {
       display: inline-block;
-      background: #0f766e;
+      background: #00998d;
       color: #fff;
       font-size: 0.68rem;
-      font-weight: bold;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
       line-height: 1.4;
       flex-shrink: 0;
     }
     .price-box {
       background: var(--secondary-soft);
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 16px;
       margin-bottom: 16px;
     }
     .dual-price-grid {
@@ -392,24 +450,26 @@
     }
     .price-mode-label {
       font-size: 0.76rem;
-      font-weight: bold;
-      color: #0f766e;
+      font-weight: 700;
+      color: #008c80;
       margin-bottom: 4px;
       letter-spacing: 0.02em;
     }
     .unit-price {
       font-size: 1.15rem;
-      font-weight: bold;
-      color: #0f766e;
+      font-weight: 800;
+      color: #007d72;
     }
     .estimate {
       font-size: 0.85rem;
-      color: #334155;
+      color: #3f3852;
       margin-top: 4px;
+      font-weight: 500;
     }
     .estimate strong {
       color: var(--text);
       font-size: 0.98rem;
+      font-weight: 800;
     }
     .card-actions {
       display: flex;
@@ -420,26 +480,31 @@
       text-align: center;
       text-decoration: none;
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: bold;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
       background: var(--primary);
       color: #fff;
-      transition: background 0.15s;
+      box-shadow: 0 3px 0 var(--primary-dark);
+      transition: transform 0.12s, background 0.15s;
     }
-    .link-btn:hover { background: var(--primary-hover); }
+    .link-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
     .link-btn.secondary {
       flex: 0.45;
-      background: #f1f5f9;
+      background: #f5eff5;
       color: var(--text);
+      box-shadow: 0 3px 0 #e3d6e3;
     }
-    .link-btn.secondary:hover { background: #e2e8f0; }
+    .link-btn.secondary:hover { background: #ede3ed; }
 
     /* ピックアップ枠 */
     .pickup-section {
-      background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
-      border: 1.5px solid var(--accent-border);
-      border-radius: 20px;
+      background: linear-gradient(135deg, #fffbe6 0%, #fff4cc 100%);
+      border: 2px solid var(--accent-border);
+      border-radius: 26px;
       padding: 24px;
       margin-top: 32px;
       box-shadow: var(--shadow);
@@ -453,16 +518,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f59e0b;
+      background: #ffae00;
       color: #fff;
       font-size: 0.88rem;
-      font-weight: bold;
-      padding: 5px 14px;
+      font-weight: 800;
+      padding: 5px 15px;
       border-radius: 999px;
+      box-shadow: 0 3px 0 #d99000;
     }
 
     /* 制作者・シナリオライター紹介枠（真白よぞらカラー：紫系） */
     .promo-card {
+      font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
       background: linear-gradient(160deg, #faf7ff 0%, #f3ecff 52%, #ffffff 100%);
       border: 1.5px solid #d8c6f7;
       border-top: 5px solid #7c4dff;
@@ -567,13 +634,18 @@
     footer a {
       color: var(--primary);
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
     }
     footer a:hover { text-decoration: underline; }
 
     /* スマホ幅での改行・文字サイズ最適化 */
     @media (max-width: 600px) {
       .sp-br { display: inline; }
+      header { padding: 26px 18px 22px; }
+      .catchcopy {
+        font-size: 0.9rem;
+        padding: 10px 14px;
+      }
       .promo-desc { font-size: 0.88rem; }
       .promo-whisper {
         font-size: 0.76rem;
@@ -588,10 +660,60 @@
 <div class="container">
   <header>
     <span class="project-by">Project by 宵之世舎</span>
-    <h1>成人向け音声作品サークル主向け！概算チェックツール！</h1>
+    <div class="logo-wrap">
+      <!-- キャスぽん オリジナルSVGタイトルロゴ -->
+      <svg class="site-logo" viewBox="0 0 360 96" role="img" aria-label="キャスぽん" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b9d"/>
+            <stop offset="55%" stop-color="#ff5c8a"/>
+            <stop offset="100%" stop-color="#ff8e72"/>
+          </linearGradient>
+          <linearGradient id="micGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00d4c3"/>
+            <stop offset="100%" stop-color="#00a89b"/>
+          </linearGradient>
+        </defs>
+        <!-- キラッとアクセント -->
+        <path d="M90 14 L92.5 21 L99.5 23.5 L92.5 26 L90 33 L87.5 26 L80.5 23.5 L87.5 21 Z" fill="#ffd23f"/>
+        <circle cx="332" cy="22" r="5" fill="#ffd23f"/>
+        <circle cx="342" cy="36" r="3" fill="#00c4b4"/>
+        <!-- ぷっくりマイクアイコン -->
+        <g transform="translate(18, 12)">
+          <circle cx="36" cy="36" r="33" fill="url(#micGrad)" stroke="#ffffff" stroke-width="4"/>
+          <rect x="27" y="16" width="18" height="27" rx="9" fill="#ffffff"/>
+          <line x1="31" y1="24" x2="41" y2="24" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="31" y1="30" x2="41" y2="30" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M21 35 A15 15 0 0 0 51 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="36" y1="50" x2="36" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="28" y1="57" x2="44" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <!-- タイトル文字（白フチ＋グラデ） -->
+        <text x="100" y="64"
+              font-family="'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif"
+              font-size="48"
+              font-weight="800"
+              letter-spacing="2"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="10"
+              stroke-linejoin="round">キャスぽん</text>
+        <text x="100" y="64"
+              font-family="'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif"
+              font-size="48"
+              font-weight="800"
+              letter-spacing="2"
+              fill="url(#logoGrad)">キャスぽん</text>
+      </svg>
+    </div>
+
+    <p class="catchcopy">
+      音声作品を作りたい！<br class="sp-br">でもキャスティングどうしよう……。<br>
+      そんなときはこのツールで<br class="sp-br"><span class="pon">ぽんっと解決！</span>
+    </p>
+
     <p class="lead-text">
-      「音声作品を作りたい！でもどの声優さんにお願いすればいいか、予算はどれくらい必要なのか分からない……」<br>
-      そんなサークル主様のための、キャスティング・予算検討のとっかかりツールです。
+      成人向け音声作品を作りたいサークル主様のための、キャスティング・予算検討のとっかかりツールです。
     </p>
     <div class="notice-box">
       <p>※本ツールに記載の金額は、各声優様の公式サイトから抜粋したざっくりとした概算値です。<br>
@@ -688,7 +810,7 @@
     </p>
     <p class="promo-whisper">
       ここだけの話……<br>
-      「概算チェックツールでキャスティングした！」<br class="sp-br">と一声くだされば<br>
+      「キャスぽんでキャスティングした！」<br class="sp-br">と一声くだされば<br>
       すっこーしだけサービスさせていただきますわ～！
     </p>
     <p class="promo-closing">詳しくはポートフォリオをご覧あそばせ</p>
