@@ -7,7 +7,7 @@
   <title>キャスぽん | 成人向け音声作品サークル主向け・概算チェックツール</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fff8fa;
@@ -21,25 +21,25 @@
       --accent: #fff4b8;
       --accent-border: #ffd95c;
       --accent-text: #8a6200;
-      --text: #2a2438;
-      --muted: #6e6782;
+      --text: #352c44;
+      --muted: #786e8a;
       --border: #f0e4ec;
       --shadow: 0 6px 20px rgba(255, 92, 138, 0.08), 0 2px 6px rgba(42, 36, 56, 0.04);
       --shadow-hover: 0 12px 28px rgba(255, 92, 138, 0.14), 0 4px 10px rgba(42, 36, 56, 0.06);
     }
     * { box-sizing: border-box; }
     body {
-      font-family: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(#ffd6e3 1.4px, transparent 1.4px),
-        radial-gradient(#d6f5f2 1.4px, #fff8fa 1.4px);
+        radial-gradient(#ffd6e3 1.5px, transparent 1.5px),
+        radial-gradient(#d6f5f2 1.5px, #fff8fa 1.5px);
       background-size: 32px 32px;
       background-position: 0 0, 16px 16px;
       color: var(--text);
       margin: 0;
       padding: 28px 18px 48px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .container { max-width: 1020px; margin: 0 auto; }
 
@@ -50,8 +50,8 @@
     /* ヘッダー（ロゴ＆キャッチコピー） */
     header {
       background: var(--card);
-      border-radius: 26px;
-      padding: 32px 28px 26px;
+      border-radius: 28px;
+      padding: 32px 28px 28px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
       border: 2px solid #ffe2ec;
@@ -85,40 +85,55 @@
       display: inline-block;
       background: linear-gradient(135deg, #fff5f8 0%, #f0fcfb 100%);
       border: 2px dashed #ffb8cf;
-      border-radius: 18px;
-      padding: 12px 22px;
+      border-radius: 20px;
+      padding: 12px 24px;
       margin: 0 auto 18px;
       font-size: 1.02rem;
       font-weight: 700;
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .catchcopy .pon {
       color: var(--primary);
-      font-weight: 800;
+      font-weight: 900;
       background: linear-gradient(transparent 62%, #ffe3ec 62%);
-      padding: 0 3px;
+      padding: 0 4px;
     }
     .lead-text {
-      margin: 0 auto 16px;
+      margin: 0 auto 20px;
       max-width: 720px;
       font-size: 0.92rem;
       color: var(--text);
       font-weight: 500;
     }
+    /* やわらかいメモ風注意書き */
     .notice-box {
-      background: #faf7fa;
-      border: 1.5px solid var(--border);
-      border-left: 5px solid var(--secondary);
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-size: 0.81rem;
-      color: #554e66;
-      margin: 0;
+      position: relative;
+      background: #fffaf5;
+      border: 2px dashed #ffd1b8;
+      padding: 18px 20px 14px;
+      border-radius: 18px;
+      font-size: 0.82rem;
+      color: #6b5863;
+      margin: 0 auto;
+      max-width: 820px;
       text-align: left;
+      line-height: 1.75;
+    }
+    .notice-badge {
+      position: absolute;
+      top: -12px;
+      left: 18px;
+      background: #ff9b73;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
     }
     .notice-box p {
-      margin: 4px 0;
+      margin: 5px 0;
     }
 
     /* コントロールパネル */
@@ -397,7 +412,7 @@
       border: 1.5px solid var(--accent-border);
       padding: 2px 10px;
       border-radius: 999px;
-      font-weight: 800;
+      font-weight: 900;
       margin-bottom: 6px;
     }
     .va-kana {
@@ -414,7 +429,7 @@
     }
     .va-name {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 900;
       margin: 0;
       color: var(--text);
     }
@@ -426,7 +441,7 @@
       background: #00998d;
       color: #fff;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 900;
       padding: 2px 8px;
       border-radius: 999px;
       line-height: 1.4;
@@ -457,7 +472,7 @@
     }
     .unit-price {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #007d72;
     }
     .estimate {
@@ -469,7 +484,7 @@
     .estimate strong {
       color: var(--text);
       font-size: 0.98rem;
-      font-weight: 800;
+      font-weight: 900;
     }
     .card-actions {
       display: flex;
@@ -521,58 +536,86 @@
       background: #ffae00;
       color: #fff;
       font-size: 0.88rem;
-      font-weight: 800;
+      font-weight: 900;
       padding: 5px 15px;
       border-radius: 999px;
       box-shadow: 0 3px 0 #d99000;
     }
 
-    /* 制作者・シナリオライター紹介枠（真白よぞらカラー：紫系） */
+    /* 制作者・シナリオライター紹介枠（ファビュラスなお嬢様 × かわいい紫パステル） */
     .promo-card {
-      font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(160deg, #faf7ff 0%, #f3ecff 52%, #ffffff 100%);
-      border: 1.5px solid #d8c6f7;
-      border-top: 5px solid #7c4dff;
-      border-radius: 22px;
-      padding: 30px 20px 26px;
-      margin: 40px auto 0;
-      box-shadow: 0 8px 28px rgba(109, 63, 196, 0.12);
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 224, 150, 0.25) 0%, transparent 32%),
+        radial-gradient(circle at 88% 82%, rgba(255, 179, 224, 0.3) 0%, transparent 34%),
+        linear-gradient(155deg, #fff5fc 0%, #f3e8ff 48%, #ffffff 100%);
+      border: 2.5px solid #e0c3fc;
+      border-radius: 28px;
+      padding: 36px 22px 28px;
+      margin: 44px auto 0;
+      box-shadow: 0 10px 28px rgba(155, 89, 208, 0.14), inset 0 0 0 4px rgba(255, 255, 255, 0.65);
       text-align: center;
     }
+    .promo-ribbon {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #c084fc 0%, #9b59d0 50%, #f093fb 100%);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(155, 89, 208, 0.28);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
     .promo-heading {
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
-      font-size: clamp(1.05rem, 5vw, 1.45rem);
-      font-weight: bold;
-      color: #4c238f;
-      margin: 0 0 18px;
+      font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif;
+      font-size: clamp(1.05rem, 4.8vw, 1.48rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #7e22ce 0%, #c026d3 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 4px 0 16px;
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
     .promo-desc {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       font-size: 0.94rem;
-      color: #3f3159;
-      line-height: 1.85;
+      color: #4a3560;
+      line-height: 1.9;
+      font-weight: 500;
     }
     .promo-desc strong {
-      color: #5b2cb0;
+      color: #7e22ce;
+      font-weight: 900;
+      background: linear-gradient(transparent 62%, #f5d0fe 62%);
+      padding: 0 4px;
     }
     .promo-whisper {
       display: inline-block;
-      margin: 6px auto 16px;
-      padding: 10px 18px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px dashed #b79ced;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      color: #6b4ea3;
-      line-height: 1.7;
+      margin: 4px auto 16px;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px dashed #d8b4fe;
+      border-radius: 18px;
+      font-size: 0.81rem;
+      color: #7c4d9e;
+      line-height: 1.75;
+      font-weight: 700;
     }
     .promo-closing {
       margin: 0 0 20px;
       font-size: 0.94rem;
-      font-weight: bold;
-      color: #4c238f;
+      font-weight: 900;
+      color: #6b21a8;
     }
     .promo-links {
       display: flex;
@@ -585,32 +628,32 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
+      font-size: 0.86rem;
+      font-weight: 700;
       text-decoration: none;
       transition: all 0.2s;
     }
     .promo-btn.primary {
-      background: linear-gradient(135deg, #7c4dff 0%, #5e35b1 100%);
+      background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(103, 58, 183, 0.24);
+      box-shadow: 0 4px 0 #7e22ce, 0 6px 14px rgba(168, 85, 247, 0.26);
     }
     .promo-btn.primary:hover {
-      background: linear-gradient(135deg, #6d3ef5 0%, #512da8 100%);
+      background: linear-gradient(135deg, #9333ea 0%, #c026d3 100%);
       text-decoration: none;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
     .promo-btn.outline {
       background: #fff;
-      color: #5b2cb0;
-      border: 1px solid #cdb7f2;
+      color: #6b21a8;
+      border: 2px solid #e0c3fc;
+      box-shadow: 0 3px 0 #ebd9fd;
     }
     .promo-btn.outline:hover {
-      border-color: #7c4dff;
-      color: #4c238f;
-      background: #faf7ff;
+      border-color: #c084fc;
+      background: #faf5ff;
       text-decoration: none;
       transform: translateY(-1px);
     }
@@ -618,7 +661,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #7c4dff;
+      background: #c026d3;
       display: inline-block;
     }
 
@@ -646,6 +689,11 @@
         font-size: 0.9rem;
         padding: 10px 14px;
       }
+      .notice-box {
+        font-size: 0.78rem;
+        padding: 16px 14px 12px;
+      }
+      .promo-card { padding: 34px 16px 24px; }
       .promo-desc { font-size: 0.88rem; }
       .promo-whisper {
         font-size: 0.76rem;
@@ -690,18 +738,18 @@
         </g>
         <!-- タイトル文字（白フチ＋グラデ） -->
         <text x="100" y="64"
-              font-family="'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif"
+              font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
               font-size="48"
-              font-weight="800"
+              font-weight="900"
               letter-spacing="2"
               fill="none"
               stroke="#ffffff"
               stroke-width="10"
               stroke-linejoin="round">キャスぽん</text>
         <text x="100" y="64"
-              font-family="'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif"
+              font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
               font-size="48"
-              font-weight="800"
+              font-weight="900"
               letter-spacing="2"
               fill="url(#logoGrad)">キャスぽん</text>
       </svg>
@@ -716,11 +764,11 @@
       成人向け音声作品を作りたいサークル主様のための、キャスティング・予算検討のとっかかりツールです。
     </p>
     <div class="notice-box">
-      <p>※本ツールに記載の金額は、各声優様の公式サイトから抜粋したざっくりとした概算値です。<br>
-      ご依頼内容や条件によって金額はこの限りではないほか、料金改定等により情報が最新でない場合がございます。<br>
-      正確な金額・条件・受付状況については、必ず公式サイトやSNSをご確認いただくか、声優様ご本人へ直接お問い合わせください。</p>
-      <p>※現在は「宅録」のモノラル・バイノーラル料金のみ対応しております。</p>
-      <p>※掲載する声優様情報は順次追加予定です。</p>
+      <span class="notice-badge">ちっちゃなメモ</span>
+      <p>・ここにある金額は、各声優様の公式サイトなどを見てまとめた<strong>ざっくり目安</strong>だよ！<br>
+       ご依頼の内容や条件で変わったり、料金改定でちょっと古かったりすることもあるから、<strong>本当の金額や受付状況は公式サイト・SNSをチェック</strong>してみてね。</p>
+      <p>・いまは「宅録」のモノラル・バイノーラル料金だけに対応してるよ！</p>
+      <p>・載っている声優様はこれからも少しずつ増やしていく予定だよ〜</p>
     </div>
   </header>
 
@@ -800,8 +848,9 @@
     <div id="pickupGrid" class="grid" style="margin-bottom: 0;"></div>
   </section>
 
-  <!-- 制作者・シナリオライター紹介枠（真白よぞら仕様） -->
+  <!-- 制作者・シナリオライター紹介枠（ファビュラスお嬢様仕様） -->
   <section class="promo-card">
+    <span class="promo-ribbon">✦ SPECIAL 営業タイム ✦</span>
     <h2 class="promo-heading">営業かけさせていただきますわ～</h2>
     <p class="promo-desc">
       声優様はこの人に決めた！<br class="sp-br">……でも、肝心の台本はどうしよう！？ってお方！<br>
@@ -813,7 +862,7 @@
       「キャスぽんでキャスティングした！」<br class="sp-br">と一声くだされば<br>
       すっこーしだけサービスさせていただきますわ～！
     </p>
-    <p class="promo-closing">詳しくはポートフォリオをご覧あそばせ</p>
+    <p class="promo-closing">✦ 詳しくはポートフォリオをご覧あそばせ ✦</p>
     <div class="promo-links">
       <a href="https://masiroy.github.io/portfolio/" target="_blank" rel="noopener" class="promo-btn primary">ポートフォリオを見にいく</a>
       <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="promo-btn outline">X（@yozora_40）</a>
