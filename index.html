@@ -33,6 +33,9 @@
       --accent: #fff4b8;
       --accent-border: #ffd95c;
       --accent-text: #8a6200;
+      --folder-bg: #f3e8ff;
+      --folder-border: #d8b4fe;
+      --folder-text: #7e22ce;
       --text: #352c44;
       --muted: #786e8a;
       --border: #f0e4ec;
@@ -149,16 +152,14 @@
       letter-spacing: 0.06em;
       box-shadow: 0 2px 0 #e67c53;
     }
-    .notice-box p {
-      margin: 5px 0;
-    }
+    .notice-box p { margin: 5px 0; }
 
     /* コントロールパネル */
     .controls-wrapper {
       background: var(--card);
       border-radius: 26px;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       overflow: hidden;
       border: 2px solid #ffe2ec;
     }
@@ -200,12 +201,8 @@
       margin-bottom: 8px;
       color: var(--text);
     }
-    .range-row {
-      margin-bottom: 8px;
-    }
-    .range-row:last-child {
-      margin-bottom: 0;
-    }
+    .range-row { margin-bottom: 8px; }
+    .range-row:last-child { margin-bottom: 0; }
     .range-sublabel {
       display: flex;
       justify-content: space-between;
@@ -284,7 +281,81 @@
       border-radius: 999px;
       font-size: 0.86rem;
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
+
+    /* マイフォルダ管理バー */
+    .folder-bar {
+      background: var(--card);
+      border: 2px solid #ecd9ff;
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(126, 34, 206, 0.06);
+    }
+    .folder-bar-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--folder-text);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .folder-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--folder-border);
+      background: #fff;
+      color: var(--folder-text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .folder-chip:hover { background: var(--folder-bg); }
+    .folder-chip.active {
+      background: var(--folder-text);
+      border-color: var(--folder-text);
+      color: #fff;
+    }
+    .folder-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .folder-del:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .add-folder-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px dashed #b980f0;
+      background: #faf5ff;
+      color: var(--folder-text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .add-folder-btn:hover {
+      background: var(--folder-bg);
+      border-style: solid;
+    }
 
     /* 件数・KU100絞り込み・検索・並び替えバー */
     .meta-bar {
@@ -420,7 +491,13 @@
       padding: 24px 26px;
       border-left: 6px solid var(--secondary);
     }
-    .card-header { margin-bottom: 14px; }
+    .card-header { margin-bottom: 12px; }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
     .pickup-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -430,7 +507,16 @@
       padding: 2px 10px;
       border-radius: 999px;
       font-weight: 900;
-      margin-bottom: 6px;
+    }
+    .user-folder-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: var(--folder-bg);
+      color: var(--folder-text);
+      border: 1.5px solid var(--folder-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
     .va-kana {
       font-size: 0.75rem;
@@ -450,9 +536,7 @@
       margin: 0;
       color: var(--text);
     }
-    .detail-card .va-name {
-      font-size: 1.45rem;
-    }
+    .detail-card .va-name { font-size: 1.45rem; }
     .ku100-badge {
       display: inline-block;
       background: #00998d;
@@ -468,13 +552,13 @@
       background: var(--secondary-soft);
       padding: 12px 14px;
       border-radius: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .dual-price-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
     .dual-price-grid .price-box {
       margin-bottom: 0;
@@ -503,9 +587,24 @@
       font-size: 0.98rem;
       font-weight: 900;
     }
+    /* カード内のメモプレビュー */
+    .card-memo-preview {
+      background: #faf5ff;
+      border: 1.5px dashed #d8b4fe;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: #5b21b6;
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
     .card-actions {
       display: flex;
       gap: 8px;
+      margin-bottom: 8px;
     }
     .link-btn {
       flex: 1;
@@ -531,6 +630,122 @@
       box-shadow: 0 3px 0 #e3d6e3;
     }
     .link-btn.secondary:hover { background: #ede3ed; }
+    .memo-open-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #e0c3fc;
+      background: #faf5ff;
+      color: var(--folder-text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .memo-open-btn:hover {
+      background: var(--folder-bg);
+      border-color: #c084fc;
+    }
+
+    /* メモ・フォルダ編集モーダル */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(53, 44, 68, 0.45);
+      backdrop-filter: blur(2px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 26px;
+      border: 2.5px solid #e0c3fc;
+      box-shadow: 0 18px 40px rgba(53, 44, 68, 0.22);
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 22px 20px;
+    }
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0 0 14px;
+    }
+    .modal-title span { color: var(--folder-text); }
+    .modal-field { margin-bottom: 14px; }
+    .modal-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .modal-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #faf5ff;
+    }
+    .modal-select:focus {
+      outline: none;
+      border-color: #a855f7;
+    }
+    .modal-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff9fb;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .modal-textarea:focus {
+      outline: none;
+      border-color: #a855f7;
+      background: #fff;
+    }
+    .modal-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .modal-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-btn.cancel {
+      background: #f1edf5;
+      color: var(--text);
+    }
+    .modal-btn.save {
+      background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
+      color: #fff;
+      box-shadow: 0 3px 0 #7e22ce;
+    }
 
     /* ピックアップ枠 */
     .pickup-section {
@@ -837,6 +1052,13 @@
     </div>
   </section>
 
+  <!-- マイフォルダ絞り込み＆作成バー（デフォルト空） -->
+  <div class="folder-bar" id="folderBar">
+    <span class="folder-bar-label">マイフォルダ：</span>
+    <div id="folderChips" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+    <button type="button" id="addFolderBtn" class="add-folder-btn">＋ フォルダ作成</button>
+  </div>
+
   <div class="meta-bar">
     <span id="resultCount"></span>
     <div class="meta-actions">
@@ -893,9 +1115,31 @@
   </footer>
 </div>
 
+<!-- メモ・フォルダ編集モーダル -->
+<div id="memoModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 class="modal-title"><span id="modalVaName"></span> さんのメモ・フォルダ</h3>
+    <div class="modal-field">
+      <label for="modalFolderSelect">フォルダ</label>
+      <select id="modalFolderSelect" class="modal-select"></select>
+    </div>
+    <div class="modal-field">
+      <label for="modalMemoInput">メモ</label>
+      <textarea id="modalMemoInput" class="modal-textarea" placeholder="例：次回作の候補、スケジュール早めに確認 など"></textarea>
+    </div>
+    <p class="modal-note">※フォルダとメモはお使いのブラウザに保存されます。サイトを更新してもそのまま残ります。</p>
+    <div class="modal-actions">
+      <button type="button" id="modalCancelBtn" class="modal-btn cancel">キャンセル</button>
+      <button type="button" id="modalSaveBtn" class="modal-btn save">保存する</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
   const CACHE_KEY = "va_estimate_tool_csv_v1";
+  // ユーザーデータ保存用（サイト改修やスプシ更新では絶対に上書き・削除しない独立キー）
+  const USER_DATA_KEY = "voimitsu_user_data_v1";
 
   let voiceActors = [];
   let shuffledPickups = [];
@@ -904,6 +1148,35 @@
   let currentMode = 'mono';
   let currentSearchType = 'unit'; // 'unit' or 'budget'
   let filterKu100Only = false;
+  let currentFolderFilter = '__ALL__';
+  let editingVaName = null;
+
+  // ユーザーデータ：{ folders: string[], items: { [vaName]: { folder: string, memo: string } } }
+  let userData = loadUserData();
+
+  function loadUserData() {
+    try {
+      const raw = localStorage.getItem(USER_DATA_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          folders: Array.isArray(parsed.folders) ? parsed.folders : [],
+          items: (parsed.items && typeof parsed.items === 'object') ? parsed.items : {}
+        };
+      }
+    } catch (e) {
+      // 読み込み失敗時は空データで開始
+    }
+    return { folders: [], items: {} };
+  }
+
+  function saveUserData() {
+    try {
+      localStorage.setItem(USER_DATA_KEY, JSON.stringify(userData));
+    } catch (e) {
+      // 容量超過・プライベートモード等は無視
+    }
+  }
 
   const minPriceInput = document.getElementById('minPrice');
   const maxPriceInput = document.getElementById('maxPrice');
@@ -923,8 +1196,17 @@
   const pickupSection = document.getElementById('pickupSection');
   const pickupGrid = document.getElementById('pickupGrid');
   const resultCount = document.getElementById('resultCount');
+  const folderChips = document.getElementById('folderChips');
+  const addFolderBtn = document.getElementById('addFolderBtn');
 
-  // カンマ区切り入力から数値だけを取り出す（全角数字も半角化）
+  // モーダル要素
+  const memoModal = document.getElementById('memoModal');
+  const modalVaName = document.getElementById('modalVaName');
+  const modalFolderSelect = document.getElementById('modalFolderSelect');
+  const modalMemoInput = document.getElementById('modalMemoInput');
+  const modalCancelBtn = document.getElementById('modalCancelBtn');
+  const modalSaveBtn = document.getElementById('modalSaveBtn');
+
   function parseNumberInput(val) {
     if (!val) return 0;
     const normalized = String(val)
@@ -933,7 +1215,6 @@
     return parseInt(normalized, 10) || 0;
   }
 
-  // 入力欄の数字をカンマ区切りに整形する
   function formatInputWithCommas(inputEl) {
     const raw = inputEl.value;
     const normalized = raw
@@ -946,7 +1227,6 @@
     inputEl.value = Number(normalized).toLocaleString('ja-JP');
   }
 
-  // RFC4180準拠のシンプルなCSVパーサー
   function parseCSV(text) {
     const rows = [];
     let row = [];
@@ -995,15 +1275,11 @@
     return rows;
   }
 
-  function isFilled(val) {
-    return String(val ?? '').trim() !== '';
-  }
-
+  function isFilled(val) { return String(val ?? '').trim() !== ''; }
   function isDashOnly(val) {
     const s = String(val ?? '').trim();
     return s === '-' || s === 'ー' || s === '―';
   }
-
   function parsePrice(val) {
     if (!val) return null;
     const str = String(val).trim();
@@ -1012,29 +1288,22 @@
     const match = normalized.match(/\d+(\.\d+)?/);
     return match ? parseFloat(match[0]) : null;
   }
-
   function parseOrder(val) {
     const num = parseNumberInput(val);
     return num > 0 ? num : Number.MAX_SAFE_INTEGER;
   }
-
-  function hasKU100(val) {
-    return val ? /ku\s*100/i.test(String(val)) : false;
-  }
-
+  function hasKU100(val) { return val ? /ku\s*100/i.test(String(val)) : false; }
   function isPickupFlag(val) {
     if (!val) return false;
     const s = String(val).trim().toLowerCase();
     return s === '○' || s === '〇' || s === 'o' || s === '1' || s === 'true' || s === 'yes';
   }
-
   function findColIndex(headers, keywords) {
     return headers.findIndex(h => {
       const clean = h.replace(/\s+/g, '');
       return keywords.some(k => clean.includes(k));
     });
   }
-
   function shuffle(array) {
     const arr = [...array];
     for (let i = arr.length - 1; i > 0; i--) {
@@ -1043,11 +1312,7 @@
     }
     return arr;
   }
-
-  function formatYen(num) {
-    return Math.round(num).toLocaleString('ja-JP') + '円';
-  }
-
+  function formatYen(num) { return Math.round(num).toLocaleString('ja-JP') + '円'; }
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -1057,7 +1322,104 @@
       .replace(/'/g, '&#39;');
   }
 
-  // 通常カード（KU100バッジは名前の横に表示）
+  // フォルダチップの描画
+  function renderFolderBar() {
+    let html = `<button type="button" class="folder-chip ${currentFolderFilter === '__ALL__' ? 'active' : ''}" data-folder="__ALL__">すべて</button>`;
+    userData.folders.forEach(folderName => {
+      const active = currentFolderFilter === folderName ? 'active' : '';
+      html += `
+        <button type="button" class="folder-chip ${active}" data-folder="${escapeHtml(folderName)}">
+          <span>${escapeHtml(folderName)}</span>
+          <span class="folder-del" data-del-folder="${escapeHtml(folderName)}" title="フォルダを削除">×</span>
+        </button>
+      `;
+    });
+    folderChips.innerHTML = html;
+
+    folderChips.querySelectorAll('.folder-chip').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const delTarget = e.target.closest('.folder-del');
+        if (delTarget) {
+          e.stopPropagation();
+          const fName = delTarget.dataset.delFolder;
+          if (confirm(`フォルダ「${fName}」を削除しますか？\n（※中に入っていたメモは消えません）`)) {
+            userData.folders = userData.folders.filter(f => f !== fName);
+            Object.keys(userData.items).forEach(k => {
+              if (userData.items[k].folder === fName) {
+                userData.items[k].folder = '';
+              }
+            });
+            if (currentFolderFilter === fName) currentFolderFilter = '__ALL__';
+            saveUserData();
+            renderFolderBar();
+            render();
+          }
+          return;
+        }
+        currentFolderFilter = btn.dataset.folder;
+        renderFolderBar();
+        render();
+      });
+    });
+  }
+
+  // 新しいフォルダ追加
+  addFolderBtn.addEventListener('click', () => {
+    const name = prompt('作成するフォルダ名を入力してください（例：依頼検討、お気に入り など）');
+    if (name === null) return;
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    if (userData.folders.includes(trimmed)) {
+      alert('同じ名前のフォルダがすでにあります。');
+      return;
+    }
+    userData.folders.push(trimmed);
+    saveUserData();
+    renderFolderBar();
+  });
+
+  // メモ・フォルダ編集モーダルを開く
+  function openMemoModal(vaName) {
+    editingVaName = vaName;
+    const info = userData.items[vaName] || { folder: '', memo: '' };
+    modalVaName.textContent = vaName;
+
+    let options = `<option value="">（フォルダなし）</option>`;
+    userData.folders.forEach(f => {
+      const selected = info.folder === f ? 'selected' : '';
+      options += `<option value="${escapeHtml(f)}" ${selected}>${escapeHtml(f)}</option>`;
+    });
+    modalFolderSelect.innerHTML = options;
+    modalMemoInput.value = info.memo || '';
+    memoModal.classList.remove('hidden');
+  }
+
+  function closeMemoModal() {
+    editingVaName = null;
+    memoModal.classList.add('hidden');
+  }
+
+  modalCancelBtn.addEventListener('click', closeMemoModal);
+  memoModal.addEventListener('click', (e) => {
+    if (e.target === memoModal) closeMemoModal();
+  });
+
+  modalSaveBtn.addEventListener('click', () => {
+    if (!editingVaName) return;
+    const folder = modalFolderSelect.value;
+    const memo = modalMemoInput.value.trim();
+
+    if (!folder && !memo) {
+      delete userData.items[editingVaName];
+    } else {
+      userData.items[editingVaName] = { folder, memo };
+    }
+    saveUserData();
+    closeMemoModal();
+    render();
+  });
+
+  // 通常カード
   function createCard(va, chars, isPickup = false) {
     const price = va[currentMode];
     const priceText = price !== null ? `${price}円 / 字` : '未確認 / 非対応';
@@ -1068,11 +1430,17 @@
     const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
     const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
+    const uInfo = userData.items[va.name] || { folder: '', memo: '' };
+    const folderBadge = uInfo.folder ? `<span class="user-folder-badge">${escapeHtml(uInfo.folder)}</span>` : '';
+    const badgesHtml = (pickupHtml || folderBadge) ? `<div class="card-badges">${pickupHtml}${folderBadge}</div>` : '';
+    const memoPreview = uInfo.memo ? `<div class="card-memo-preview" title="${escapeHtml(uInfo.memo)}">${escapeHtml(uInfo.memo)}</div>` : '';
+    const memoBtnLabel = (uInfo.folder || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
+
     return `
       <article class="card">
         <div>
           <div class="card-header">
-            ${pickupHtml}
+            ${badgesHtml}
             ${kanaHtml}
             <div class="va-name-row">
               <h2 class="va-name">${escapeHtml(va.name)}</h2>
@@ -1083,16 +1451,20 @@
             <div class="unit-price">${priceText}</div>
             <div class="estimate">${estText}</div>
           </div>
+          ${memoPreview}
         </div>
-        <div class="card-actions">
-          ${urlBtn}
-          ${xBtn}
+        <div>
+          <div class="card-actions">
+            ${urlBtn}
+            ${xBtn}
+          </div>
+          <button type="button" class="memo-open-btn" data-va-name="${escapeHtml(va.name)}">${memoBtnLabel}</button>
         </div>
       </article>
     `;
   }
 
-  // 検索時専用カード（モノラル・バイノーラルの単価と概算を1枚に表示、KU100バッジは名前の横）
+  // 検索時専用カード
   function createDetailCard(va, chars) {
     const monoText = va.mono !== null ? `${va.mono}円 / 字` : '未確認 / 非対応';
     const monoEst = va.mono !== null ? `概算：<strong>${formatYen(va.mono * chars)}</strong>` : '概算：―';
@@ -1103,10 +1475,16 @@
     const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
     const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
+    const uInfo = userData.items[va.name] || { folder: '', memo: '' };
+    const folderBadge = uInfo.folder ? `<div class="card-badges"><span class="user-folder-badge">${escapeHtml(uInfo.folder)}</span></div>` : '';
+    const memoPreview = uInfo.memo ? `<div class="card-memo-preview" title="${escapeHtml(uInfo.memo)}">${escapeHtml(uInfo.memo)}</div>` : '';
+    const memoBtnLabel = (uInfo.folder || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
+
     return `
       <article class="card detail-card">
         <div>
           <div class="card-header">
+            ${folderBadge}
             ${kanaHtml}
             <div class="va-name-row">
               <h2 class="va-name">${escapeHtml(va.name)}</h2>
@@ -1125,16 +1503,19 @@
               <div class="estimate">${binEst}</div>
             </div>
           </div>
+          ${memoPreview}
         </div>
-        <div class="card-actions">
-          ${urlBtn}
-          ${xBtn}
+        <div>
+          <div class="card-actions">
+            ${urlBtn}
+            ${xBtn}
+          </div>
+          <button type="button" class="memo-open-btn" data-va-name="${escapeHtml(va.name)}">${memoBtnLabel}</button>
         </div>
       </article>
     `;
   }
 
-  // モノラル／バイノーラルボタン・KU100ボタンの表示制御
   function updateModeButtons(isSearching) {
     modeButtons.forEach(btn => {
       if (isSearching) {
@@ -1149,12 +1530,19 @@
     ku100FilterBtn.classList.toggle('active', showKu100Btn && filterKu100Only);
   }
 
+  function bindMemoButtons(container) {
+    container.querySelectorAll('.memo-open-btn').forEach(btn => {
+      btn.addEventListener('click', () => openMemoModal(btn.dataset.vaName));
+    });
+  }
+
   function render() {
     if (!isLoaded) return;
 
     const chars = parseNumberInput(charCountInput.value);
     const keyword = keywordInput.value.trim().toLowerCase();
     const isSearching = keyword.length > 0;
+    const isFolderFiltering = currentFolderFilter !== '__ALL__';
 
     updateModeButtons(isSearching);
 
@@ -1165,7 +1553,6 @@
       minPrice = parseFloat(minPriceInput.value);
       maxPrice = parseFloat(maxPriceInput.value);
 
-      // 下限が上限を超えた場合は自動で揃える
       if (minPrice > maxPrice) {
         if (document.activeElement === minPriceInput) {
           maxPrice = minPrice;
@@ -1195,12 +1582,16 @@
 
     const filtered = voiceActors
       .filter(va => {
+        if (isFolderFiltering) {
+          const uInfo = userData.items[va.name];
+          if (!uInfo || uInfo.folder !== currentFolderFilter) return false;
+        }
         if (isSearching) {
-          // 検索時は単価範囲・形式を問わず名前・よみで全件から絞り込み
           const targetName = va.name.toLowerCase();
           const targetKana = va.kana.toLowerCase();
           return targetName.includes(keyword) || targetKana.includes(keyword);
         }
+        if (isFolderFiltering) return true; // フォルダ絞り込み中は単価範囲に関係なく全員表示
         const p = va[currentMode];
         if (p === null || p < minPrice || p > maxPrice) return false;
         if (currentMode === 'binaural' && filterKu100Only && !va.ku100) return false;
@@ -1225,28 +1616,28 @@
     resultCount.textContent = `該当：${filtered.length}名`;
 
     if (filtered.length === 0) {
-      vaGrid.innerHTML = `<div class="status-box">条件に一致する声優様が見つかりませんでした。検索ワードや単価の範囲・予算を調整してみてください。</div>`;
+      vaGrid.innerHTML = `<div class="status-box">${isFolderFiltering ? 'このフォルダにはまだ声優様が登録されていません。各カードの「＋ メモ・フォルダ」から追加できます。' : '条件に一致する声優様が見つかりませんでした。検索ワードや単価の範囲・予算を調整してみてください。'}</div>`;
     } else if (isSearching) {
       vaGrid.innerHTML = filtered.map(va => createDetailCard(va, chars)).join('');
     } else {
       vaGrid.innerHTML = filtered.map(va => createCard(va, chars)).join('');
     }
+    bindMemoButtons(vaGrid);
 
-    // ピックアップは、現在の収録形式の価格・URL・Xアカウントがすべて揃っている人のみ表示
     const validPickups = shuffledPickups
       .filter(va => va[currentMode] !== null && !isDashOnly(va.url) && !isDashOnly(va.x))
       .slice(0, 3);
 
-    if (validPickups.length > 0) {
+    if (validPickups.length > 0 && !isFolderFiltering) {
       pickupSection.classList.remove('hidden');
       pickupGrid.innerHTML = validPickups.map(va => createCard(va, chars, true)).join('');
+      bindMemoButtons(pickupGrid);
     } else {
       pickupSection.classList.add('hidden');
       pickupGrid.innerHTML = '';
     }
   }
 
-  // CSVテキストをパースして画面に反映する共通処理
   function applyCsvText(csvText) {
     const rows = parseCSV(csvText);
     if (rows.length < 2) throw new Error('データが空です');
@@ -1273,7 +1664,6 @@
         const x = idxX !== -1 ? (row[idxX] || '').trim() : '';
         const order = idxOrder !== -1 ? parseOrder(row[idxOrder]) : Number.MAX_SAFE_INTEGER;
 
-        // 声優名・読み仮名・モノラル・バイノーラル・料金ページ・Xアカウントがすべて埋まっている人のみ表示（"-"も埋まっている判定）
         if (!isFilled(name) || !isFilled(kana) || !isFilled(monoRaw) || !isFilled(binRaw) || !isFilled(url) || !isFilled(x)) {
           return null;
         }
@@ -1295,7 +1685,6 @@
       })
       .filter(Boolean);
 
-    // ○が付いた人をシャッフルして保持（表示時の絞り込みはrender()で実施）
     const flagged = voiceActors.filter(va => va.pickup);
     shuffledPickups = flagged.length > 0 ? shuffle(flagged) : [];
 
@@ -1306,17 +1695,13 @@
   async function loadSheetData() {
     let cachedCsv = null;
 
-    // 1. まずlocalStorageにキャッシュがあれば即表示（2回目以降は爆速）
     try {
       cachedCsv = localStorage.getItem(CACHE_KEY);
       if (cachedCsv) {
         applyCsvText(cachedCsv);
       }
-    } catch (e) {
-      // プライベートブラウズ等でlocalStorageが使えない場合は無視して通常読み込みへ
-    }
+    } catch (e) {}
 
-    // 2. 裏側で最新のCSVを取得し、更新があれば静かに差し替えてキャッシュも更新
     try {
       const res = await fetch(CSV_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1326,12 +1711,9 @@
         applyCsvText(latestCsv);
         try {
           localStorage.setItem(CACHE_KEY, latestCsv);
-        } catch (e) {
-          // 容量超過などの場合は無視
-        }
+        } catch (e) {}
       }
     } catch (err) {
-      // キャッシュから既に表示できている場合はエラー画面にしない
       if (!isLoaded) {
         resultCount.textContent = '読み込みエラー';
         vaGrid.innerHTML = `<div class="status-box error">データの読み込みに失敗しました。時間をおいてページを再読み込みしてください。</div>`;
@@ -1341,7 +1723,6 @@
     }
   }
 
-  // 検索モード切り替えタブ
   document.querySelectorAll('.search-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
@@ -1359,7 +1740,6 @@
     });
   });
 
-  // 収録形式切り替え（検索中だった場合は検索をクリアして通常の絞り込みへ戻る）
   modeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       currentMode = btn.dataset.mode;
@@ -1373,7 +1753,6 @@
     });
   });
 
-  // KU100絞り込みボタン
   ku100FilterBtn.addEventListener('click', () => {
     filterKu100Only = !filterKu100Only;
     render();
@@ -1385,7 +1764,6 @@
   keywordInput.addEventListener('search', render);
   sortOrderSelect.addEventListener('change', render);
 
-  // カンマ区切り入力（入力中もリアルタイムで整形・再計算）
   budgetInput.addEventListener('input', () => {
     formatInputWithCommas(budgetInput);
     render();
@@ -1395,6 +1773,7 @@
     render();
   });
 
+  renderFolderBar();
   loadSheetData();
 </script>
 
