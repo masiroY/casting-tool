@@ -62,13 +62,14 @@
     }
 
     @media (max-width: 600px) {
-      html, body, .folder-view-overlay, .drawer-body, .modal-box {
+      html, body, .folder-view-overlay, .manual-overlay, .drawer-body, .modal-box {
         scrollbar-width: none;
         -ms-overflow-style: none;
       }
       html::-webkit-scrollbar,
       body::-webkit-scrollbar,
       .folder-view-overlay::-webkit-scrollbar,
+      .manual-overlay::-webkit-scrollbar,
       .drawer-body::-webkit-scrollbar,
       .modal-box::-webkit-scrollbar {
         display: none;
@@ -77,7 +78,7 @@
 
     .container { width: 100%; max-width: 1020px; margin: 0 auto; }
 
-    /* 右下フローティング領域（↑ボタン＋マイフォルダボタン） */
+    /* 右下フローティング領域（PC：「↑ ＋ 使い方」が上段、「マイフォルダ」が下段） */
     .fab-stack {
       position: fixed;
       right: 22px;
@@ -88,9 +89,14 @@
       align-items: flex-end;
       gap: 10px;
     }
+    .fab-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .scroll-top-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 2px solid #fff;
       background: var(--primary);
@@ -106,11 +112,34 @@
       box-shadow: 0 4px 0 var(--primary-dark), 0 8px 18px rgba(255, 92, 138, 0.3);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
+      transform: scale(0.85);
       transition: opacity 0.2s, transform 0.2s, background 0.15s;
     }
-    .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
     .scroll-top-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+    .manual-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00d4c3 0%, #00a89b 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #008076, 0 10px 22px rgba(0, 168, 155, 0.32);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .manual-fab:hover { transform: translateY(-2px); }
+
     .folder-fab {
       display: inline-flex;
       align-items: center;
@@ -136,6 +165,364 @@
       padding: 1px 8px;
       border-radius: 999px;
       line-height: 1.4;
+    }
+
+    /* 使い方マニュアル専用オーバーレイ（ポップデザイン） */
+    .manual-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(53, 44, 68, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 18px;
+      overflow-y: auto;
+    }
+    .manual-panel {
+      position: relative;
+      width: 100%;
+      max-width: 790px;
+      background-color: #fffafc;
+      background-image:
+        radial-gradient(#ffe3ee 1.5px, transparent 1.5px),
+        radial-gradient(#d7f7f4 1.5px, #fffafc 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      border: 3px solid #ffd1e0;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(53, 44, 68, 0.28);
+      padding: 0 26px 30px;
+      overflow: hidden;
+    }
+    .manual-hero {
+      margin: 0 -26px 22px;
+      padding: 24px 26px 20px;
+      background: linear-gradient(135deg, #ff7eb3 0%, #ff5c8a 45%, #00c4b4 100%);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(255, 92, 138, 0.2);
+    }
+    .manual-hero-text { min-width: 0; }
+    .manual-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 2px 12px;
+      margin-bottom: 6px;
+    }
+    .manual-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0;
+      text-shadow: 0 2px 0 rgba(53, 44, 68, 0.16);
+    }
+    .manual-close-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: rgba(53, 44, 68, 0.85);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(53, 44, 68, 0.35);
+      transition: transform 0.12s;
+    }
+    .manual-close-btn:hover { transform: translateY(-1px); }
+
+    .manual-step-card {
+      --step-color: #00c4b4;
+      --step-dark: #00998d;
+      --step-soft: #e6f9f7;
+      --step-border: #a5ece5;
+      background: #fff;
+      border: 2.5px solid var(--step-border);
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 0 var(--step-border), 0 8px 20px rgba(53, 44, 68, 0.05);
+    }
+    .manual-step-card.step-1 {
+      --step-color: #ff5c8a;
+      --step-dark: #e03e6d;
+      --step-soft: #fff0f5;
+      --step-border: #ffc6d8;
+    }
+    .manual-step-card.step-2 {
+      --step-color: #00c4b4;
+      --step-dark: #00998d;
+      --step-soft: #e6f9f7;
+      --step-border: #a3ebe4;
+    }
+    .manual-step-card.step-3 {
+      --step-color: #a855f7;
+      --step-dark: #7e22ce;
+      --step-soft: #f3e8ff;
+      --step-border: #d8b4fe;
+    }
+    .manual-step-card.step-4 {
+      --step-color: #ffae00;
+      --step-dark: #d99000;
+      --step-soft: #fff8db;
+      --step-border: #ffe08a;
+    }
+    .manual-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .manual-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--step-color);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 0 var(--step-dark);
+      flex-shrink: 0;
+    }
+    .manual-step-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0;
+    }
+    .manual-step-text {
+      font-size: 0.88rem;
+      color: #4f465e;
+      margin: 0;
+      line-height: 1.78;
+    }
+
+    /* ミニチュアUI図解コンテナ */
+    .ui-demo-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px dashed var(--step-color);
+      background: var(--step-soft);
+      box-shadow: inset 0 2px 6px rgba(53, 44, 68, 0.04);
+      user-select: none;
+      pointer-events: none;
+    }
+    .ui-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ui-demo-tabs {
+      display: flex;
+      background: #fff;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 10px;
+      border: 1.5px solid #ffd1e0;
+    }
+    .ui-demo-tab {
+      flex: 1;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 10px;
+    }
+    .ui-demo-tab.is-active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+    .ui-demo-modes {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      min-width: 150px;
+    }
+    .ui-demo-toggle {
+      flex: 1;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+    }
+    .ui-demo-toggle.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--secondary-dark);
+    }
+    .ui-demo-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .ui-demo-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #ffd1e0;
+      background: #fff;
+      color: var(--primary-dark);
+    }
+    .ui-demo-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .ui-demo-highlight {
+      outline: 2px dashed var(--primary);
+      outline-offset: 2px;
+      position: relative;
+      border-radius: 999px;
+    }
+    .ui-demo-caption-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .ui-demo-caption {
+      display: inline-block;
+      background: #fff;
+      color: var(--step-dark);
+      border: 1.5px solid var(--step-border);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .ui-demo-caption.is-pink {
+      color: var(--primary);
+      border-color: #ff5c8a;
+      background: #fff0f5;
+    }
+    .ui-demo-price-hint-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .ui-demo-slider-bar {
+      flex: 1;
+      height: 6px;
+      background: #ffe2ec;
+      border-radius: 999px;
+      position: relative;
+      margin: 0 4px;
+    }
+    .ui-demo-slider-fill {
+      position: absolute;
+      left: 0;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .ui-demo-slider-knob {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transform: translate(-50%, -50%);
+    }
+    .ui-demo-search-bar {
+      flex: 1;
+      min-width: 150px;
+      background: #fff;
+      border: 2px solid #a3ebe4;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .ui-demo-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .ui-demo-mini-card {
+      background: #fff;
+      border: 2px solid #e0c3fc;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 3px 10px rgba(53, 44, 68, 0.05);
+    }
+    .ui-demo-folder-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--folder-border);
+      background: #faf5ff;
+      color: var(--folder-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ui-demo-folder-item:last-child { margin-bottom: 0; }
+    .ui-demo-copy-preview {
+      background: #352c44;
+      color: #fff;
+      font-size: 0.75rem;
+      line-height: 1.65;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 500;
+    }
+
+    .manual-note-box {
+      position: relative;
+      background: #fffaf5;
+      border: 2.5px dashed #ffb599;
+      border-radius: 20px;
+      padding: 20px 18px 14px;
+      font-size: 0.82rem;
+      color: #6b5863;
+      margin-top: 22px;
+      line-height: 1.75;
+    }
+    .manual-note-badge {
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: #ff8e72;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 #e06d52;
     }
 
     /* コピー完了トースト */
@@ -926,7 +1313,6 @@
     footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* スマホ表示切り替え */
     @media (max-width: 600px) {
       .sp-br { display: inline; }
       body { padding: 38px 14px 104px; }
@@ -937,9 +1323,34 @@
       .controls { padding: 16px; }
       .meta-bar { flex-direction: column; align-items: stretch; }
       .keyword-input { width: 100%; }
-      .fab-stack { right: 16px; bottom: 16px; }
-      .folder-fab { padding: 10px 16px; font-size: 0.85rem; }
-      .folder-drawer { bottom: 78px; padding-top: 38px; }
+      .fab-stack {
+        right: 12px;
+        bottom: 14px;
+        flex-direction: row;
+        align-items: center;
+        gap: 7px;
+      }
+      .fab-top-row { gap: 7px; }
+      .scroll-top-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+      }
+      .manual-fab {
+        padding: 9px 13px;
+        font-size: 0.8rem;
+      }
+      .folder-fab {
+        padding: 9px 13px;
+        font-size: 0.8rem;
+      }
+      .manual-overlay { padding: 38px 10px 18px; }
+      .manual-panel { padding: 0 14px 22px; border-radius: 24px; }
+      .manual-hero { margin: 0 -14px 16px; padding: 18px 14px 16px; }
+      .manual-title { font-size: 1.15rem; }
+      .manual-close-btn { padding: 6px 12px; font-size: 0.76rem; }
+      .manual-step-card { padding: 14px; border-radius: 20px; }
+      .folder-drawer { bottom: 76px; padding-top: 38px; }
       .folder-view-overlay { padding: 38px 10px 18px; }
       .folder-view-panel { padding: 18px 14px 24px; border-radius: 22px; }
       .promo-links { flex-direction: column; }
@@ -950,11 +1361,186 @@
 <body>
 
 <div class="fab-stack">
-  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="トップへ戻る">↑</button>
+  <div class="fab-top-row">
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="トップへ戻る">↑</button>
+    <button type="button" id="manualFab" class="manual-fab" aria-controls="manualOverlay" aria-expanded="false">使い方</button>
+  </div>
   <button type="button" id="folderFab" class="folder-fab" aria-controls="folderDrawer" aria-expanded="false">
     <span>📁 マイフォルダ</span>
     <span id="fabBadge" class="fab-badge hidden"></span>
   </button>
+</div>
+
+<!-- 使い方マニュアル専用オーバーレイ（ポップデザイン） -->
+<div id="manualOverlay" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+  <div class="manual-panel">
+    <div class="manual-hero">
+      <div class="manual-hero-text">
+        <span class="manual-kicker">✦ HOW TO USE ✦</span>
+        <h2 id="manualTitle" class="manual-title">ボイみつの使い方</h2>
+      </div>
+      <button type="button" id="manualCloseBtn" class="manual-close-btn">× 閉じる</button>
+    </div>
+
+    <div class="manual-step-card step-1">
+      <div class="manual-step-head">
+        <span class="manual-step-num">STEP 1</span>
+        <h3 class="manual-step-title">まずは「単価」か「予算」で探す</h3>
+      </div>
+      <p class="manual-step-text">上のタブで「単価から探す」「予算から逆算する」を切り替えられます。<br>収録形式（モノラル／バイノーラル）と想定文字数を選ぶだけで、概算金額が自動で計算されます。</p>
+      <div class="ui-demo-box" aria-hidden="true">
+        <div class="ui-demo-tabs">
+          <div class="ui-demo-tab is-active">単価から探す</div>
+          <div class="ui-demo-tab">予算から逆算する</div>
+        </div>
+        <div class="ui-demo-row">
+          <div class="ui-demo-modes">
+            <div class="ui-demo-toggle is-active">モノラル</div>
+            <div class="ui-demo-toggle">バイノーラル</div>
+          </div>
+          <div class="ui-demo-presets">
+            <span class="ui-demo-pill">5,000</span>
+            <span class="ui-demo-pill">10,000</span>
+            <span class="ui-demo-pill is-active">12,000</span>
+            <span class="ui-demo-pill">15,000</span>
+          </div>
+        </div>
+        <div class="ui-demo-caption-wrap">
+          <span class="ui-demo-caption">↑ ワンタップで形式や文字数を切り替えられます</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-step-card step-2">
+      <div class="manual-step-head">
+        <span class="manual-step-num">STEP 2</span>
+        <h3 class="manual-step-title">絞り込み＆直接入力のコツ</h3>
+      </div>
+      <p class="manual-step-text">スライダー両端の「−」「＋」で0.5円ずつ調整でき、「〇円以上／以下」の数字をタップすれば直接打ち込めます。<br>お名前検索機能や、バイノーラル選択中に出る「KU100」マークも便利です。</p>
+      <div class="ui-demo-box" aria-hidden="true">
+        <div class="ui-demo-price-hint-row">
+          <span class="ui-demo-caption is-pink">↓ 点線の数字をタップで直接入力！</span>
+        </div>
+        <div class="range-sublabel" style="margin-bottom:4px;">
+          <span>下限（以上）</span>
+          <span class="inline-price-box ui-demo-highlight" style="padding:1px 10px;background:#fff;">
+            <span style="font-size:0.82rem;font-weight:900;color:var(--primary);">2</span>
+            <span class="inline-price-suffix">円以上</span>
+          </span>
+        </div>
+        <div class="slider-step-row" style="margin-bottom:10px;">
+          <span class="step-btn" style="background:#fff;">−</span>
+          <div class="ui-demo-slider-bar">
+            <div class="ui-demo-slider-fill" style="width:15%;"></div>
+            <div class="ui-demo-slider-knob" style="left:15%;"></div>
+          </div>
+          <span class="step-btn" style="background:#fff;">＋</span>
+        </div>
+
+        <div class="range-sublabel" style="margin-bottom:4px;">
+          <span>上限（以下）</span>
+          <span class="inline-price-box ui-demo-highlight" style="padding:1px 10px;background:#fff;">
+            <span style="font-size:0.82rem;font-weight:900;color:var(--primary);">6</span>
+            <span class="inline-price-suffix">円以下</span>
+          </span>
+        </div>
+        <div class="slider-step-row">
+          <span class="step-btn" style="background:#fff;">−</span>
+          <div class="ui-demo-slider-bar">
+            <div class="ui-demo-slider-fill" style="width:45%;"></div>
+            <div class="ui-demo-slider-knob" style="left:45%;"></div>
+          </div>
+          <span class="step-btn" style="background:#fff;">＋</span>
+        </div>
+
+        <div class="ui-demo-row" style="margin-top:12px;">
+          <span class="filter-pill-btn ku100-filter-btn active" style="padding:3px 10px;font-size:0.74rem;">KU100</span>
+          <div class="ui-demo-search-bar">声優名・よみで絞り込み</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-step-card step-3">
+      <div class="manual-step-head">
+        <span class="manual-step-num">STEP 3</span>
+        <h3 class="manual-step-title">「マイフォルダ」とメモで整理する</h3>
+      </div>
+      <p class="manual-step-text">各カードの「＋ メモ・フォルダ」から、複数フォルダへの振り分けやメモ書きができます。<br>右下の「マイフォルダ」ボタンからフォルダを選ぶと専用画面が開き、候補者様だけを並べて比較できます（フォルダ名の変更・削除もそこからできます）。</p>
+      <div class="ui-demo-box" aria-hidden="true">
+        <div class="ui-demo-split" style="align-items:start;">
+          <div class="ui-demo-mini-card">
+            <div style="font-size:0.74rem;font-weight:900;color:var(--folder-text);margin-bottom:6px;">📁 マイフォルダ一覧</div>
+            <div class="ui-demo-folder-item"><span>依頼検討</span><span class="folder-count">2</span></div>
+            <div class="ui-demo-folder-item"><span>お気に入り</span><span class="folder-count">2</span></div>
+          </div>
+          <div class="ui-demo-mini-card">
+            <div class="card-badges" style="margin-bottom:4px;">
+              <span class="user-folder-badge">依頼検討</span>
+              <span class="user-folder-badge">お気に入り</span>
+            </div>
+            <div style="font-size:0.68rem;color:var(--muted);font-weight:700;line-height:1.2;">まにゅあるよむこ</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+              <span style="font-size:0.9rem;font-weight:900;">マニュアル読む子</span>
+              <span class="ku100-badge" style="font-size:0.62rem;padding:1px 6px;">KU100</span>
+            </div>
+            <div class="price-box" style="margin:8px 0;padding:8px 10px;">
+              <div class="unit-price" style="font-size:0.92rem;">3円 / 字</div>
+              <div class="estimate" style="font-size:0.74rem;">概算：<strong>36,000円</strong></div>
+            </div>
+            <div class="card-memo-preview" style="margin:0 0 8px;padding:4px 8px;font-size:0.72rem;">次回作の候補！KU100対応</div>
+            <div class="card-sub-actions">
+              <span class="memo-open-btn" style="text-align:center;font-size:0.72rem;padding:5px 6px;">＋ メモ・フォルダ</span>
+              <span class="copy-info-btn" style="font-size:0.7rem;padding:5px 8px;">コピー</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-step-card step-4">
+      <div class="manual-step-head">
+        <span class="manual-step-num">STEP 4</span>
+        <h3 class="manual-step-title">概算情報のコピー</h3>
+      </div>
+      <p class="manual-step-text">カード右下の「コピー」を押すと、声優様のお名前・単価・概算金額・リンク・メモをまとめてコピーできます。企画メモや相談時にそのまま貼って使えます。</p>
+      <div class="ui-demo-box" aria-hidden="true">
+        <div class="ui-demo-split" style="align-items:center;">
+          <div class="ui-demo-mini-card" style="border-color:#f7e6ee;">
+            <div style="font-size:0.68rem;color:var(--muted);font-weight:700;line-height:1.2;">まにゅあるよむこ</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+              <span style="font-size:0.9rem;font-weight:900;">マニュアル読む子</span>
+              <span class="ku100-badge" style="font-size:0.62rem;padding:1px 6px;">KU100</span>
+            </div>
+            <div class="price-box" style="margin:8px 0;padding:8px 10px;">
+              <div class="unit-price" style="font-size:0.92rem;">3円 / 字</div>
+              <div class="estimate" style="font-size:0.74rem;">概算：<strong>36,000円</strong></div>
+            </div>
+            <div class="card-actions" style="margin-bottom:6px;">
+              <span class="link-btn" style="padding:6px 8px;font-size:0.74rem;">価格ページ</span>
+              <span class="link-btn secondary" style="padding:6px 8px;font-size:0.74rem;">X</span>
+            </div>
+            <div class="card-sub-actions">
+              <span class="memo-open-btn" style="text-align:center;font-size:0.72rem;padding:5px 6px;">メモ・フォルダ編集</span>
+              <span class="copy-info-btn ui-demo-highlight" style="border-color:var(--primary);color:var(--primary);background:#fff0f5;font-size:0.7rem;padding:5px 9px;font-weight:900;">コピー</span>
+            </div>
+          </div>
+          <div class="ui-demo-copy-preview">
+            マニュアル読む子 様<br>
+            モノラル：3円/字（12,000字で概算 36,000円）<br>
+            バイノーラル（KU100）：4円/字（概算 48,000円）<br>
+            料金ページ：https://...<br>
+            メモ：次回作の候補！KU100対応
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-note-box">
+      <span class="manual-note-badge">MEMO!</span>
+      登録したフォルダやメモは<strong>お使いのブラウザ内にだけ保存</strong>されるため、制作者や他の利用者様には一切見られません。<br>
+      ブラウザの履歴（サイトデータ）を削除したり、別の端末・ブラウザで開いたりすると引き継がれませんのでご注意ください。
+    </div>
+  </div>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1197,7 +1783,6 @@
 <script>
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
   const CACHE_KEY = "va_estimate_tool_csv_v1";
-  // ユーザーデータ保存用（サイト改修やスプシ更新では絶対に上書き・削除しない独立キー）
   const USER_DATA_KEY = "voimitsu_user_data_v1";
 
   let voiceActors = [];
@@ -1226,15 +1811,9 @@
         Object.keys(rawItems).forEach(k => {
           const entry = rawItems[k] || {};
           let fList = [];
-          if (Array.isArray(entry.folders)) {
-            fList = entry.folders.filter(Boolean);
-          } else if (entry.folder) {
-            fList = [entry.folder];
-          }
-          items[k] = {
-            folders: [...new Set(fList)],
-            memo: entry.memo || ''
-          };
+          if (Array.isArray(entry.folders)) fList = entry.folders.filter(Boolean);
+          else if (entry.folder) fList = [entry.folder];
+          items[k] = { folders: [...new Set(fList)], memo: entry.memo || '' };
         });
         return { folders, items };
       }
@@ -1243,15 +1822,12 @@
   }
 
   function saveUserData() {
-    try {
-      localStorage.setItem(USER_DATA_KEY, JSON.stringify(userData));
-    } catch (e) {}
+    try { localStorage.setItem(USER_DATA_KEY, JSON.stringify(userData)); } catch (e) {}
   }
 
   function getVaFolders(vaName) {
     const info = userData.items[vaName];
-    if (!info) return [];
-    return Array.isArray(info.folders) ? info.folders : [];
+    return (info && Array.isArray(info.folders)) ? info.folders : [];
   }
 
   function getVaMemo(vaName) {
@@ -1283,6 +1859,10 @@
   const resultCount = document.getElementById('resultCount');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   const toastEl = document.getElementById('toast');
+
+  const manualFab = document.getElementById('manualFab');
+  const manualOverlay = document.getElementById('manualOverlay');
+  const manualCloseBtn = document.getElementById('manualCloseBtn');
 
   const folderFab = document.getElementById('folderFab');
   const fabBadge = document.getElementById('fabBadge');
@@ -1320,9 +1900,24 @@
   }
 
   function updateBodyScrollLock() {
-    const locked = !folderViewOverlay.classList.contains('hidden') || !memoModal.classList.contains('hidden');
+    const locked = !manualOverlay.classList.contains('hidden') || !folderViewOverlay.classList.contains('hidden') || !memoModal.classList.contains('hidden');
     document.body.style.overflow = locked ? 'hidden' : '';
   }
+
+  function openManual() {
+    closeDrawer();
+    manualOverlay.classList.remove('hidden');
+    manualFab.setAttribute('aria-expanded', 'true');
+    updateBodyScrollLock();
+  }
+  function closeManual() {
+    manualOverlay.classList.add('hidden');
+    manualFab.setAttribute('aria-expanded', 'false');
+    updateBodyScrollLock();
+  }
+  manualFab.addEventListener('click', openManual);
+  manualCloseBtn.addEventListener('click', closeManual);
+  manualOverlay.addEventListener('click', (e) => { if (e.target === manualOverlay) closeManual(); });
 
   function openDrawer() {
     folderDrawer.classList.add('open');
@@ -1347,6 +1942,7 @@
     if (e.key === 'Escape') {
       if (!memoModal.classList.contains('hidden')) closeMemoModal();
       else if (!folderViewOverlay.classList.contains('hidden')) closeFolderView();
+      else if (!manualOverlay.classList.contains('hidden')) closeManual();
       else if (folderDrawer.classList.contains('open')) closeDrawer();
     }
   });
@@ -1371,10 +1967,7 @@
     const normalized = raw
       .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
       .replace(/[^\d]/g, '');
-    if (!normalized) {
-      inputEl.value = '';
-      return;
-    }
+    if (!normalized) { inputEl.value = ''; return; }
     inputEl.value = Number(normalized).toLocaleString('ja-JP');
   }
   function clampPriceValue(v) { return Math.min(20, Math.max(1, Math.round(v * 2) / 2)); }
@@ -1406,17 +1999,9 @@
   function commitInlinePrice(which) {
     const el = which === 'min' ? minPriceTextInput : maxPriceTextInput;
     const p = parseDecimalPrice(el.value);
-    if (p === null) {
-      el.value = which === 'min' ? minPriceInput.value : maxPriceInput.value;
-      return;
-    }
-    if (which === 'min') {
-      setPriceRange(p, parseFloat(maxPriceInput.value), 'min');
-      el.value = minPriceInput.value;
-    } else {
-      setPriceRange(parseFloat(minPriceInput.value), p, 'max');
-      el.value = maxPriceInput.value;
-    }
+    if (p === null) { el.value = which === 'min' ? minPriceInput.value : maxPriceInput.value; return; }
+    if (which === 'min') { setPriceRange(p, parseFloat(maxPriceInput.value), 'min'); el.value = minPriceInput.value; }
+    else { setPriceRange(parseFloat(minPriceInput.value), p, 'max'); el.value = maxPriceInput.value; }
     render();
   }
 
@@ -1545,10 +2130,7 @@
   function addFolderFromDrawer() {
     const t = drawerNewFolderInput.value.trim();
     if (!t) return;
-    if (userData.folders.includes(t)) {
-      alert('同じ名前のフォルダがすでにあります。');
-      return;
-    }
+    if (userData.folders.includes(t)) { alert('同じ名前のフォルダがすでにあります。'); return; }
     userData.folders.push(t);
     drawerNewFolderInput.value = '';
     saveUserData();
@@ -1583,10 +2165,7 @@
     if (newName === null) return;
     const trimmed = newName.trim();
     if (!trimmed || trimmed === openedFolderName) return;
-    if (userData.folders.includes(trimmed)) {
-      alert('同じ名前のフォルダがすでにあります。');
-      return;
-    }
+    if (userData.folders.includes(trimmed)) { alert('同じ名前のフォルダがすでにあります。'); return; }
     const oldName = openedFolderName;
     userData.folders = userData.folders.map(f => f === oldName ? trimmed : f);
     Object.keys(userData.items).forEach(vaName => {
