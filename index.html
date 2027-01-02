@@ -59,7 +59,141 @@
       padding: 28px 18px 48px;
       line-height: 1.7;
     }
-    .container { max-width: 1020px; margin: 0 auto; }
+
+    /* 2カラムレイアウト（PC：左にマイフォルダサイドバー、右にメイン） */
+    .page-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* 左サイドバー：マイフォルダ一覧 */
+    .folder-sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--card);
+      border: 2px solid #ecd9ff;
+      border-top: 5px solid #a855f7;
+      border-radius: 24px;
+      padding: 18px 14px;
+      box-shadow: 0 6px 20px rgba(126, 34, 206, 0.08);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--folder-text);
+      margin: 0 0 12px;
+      padding: 0 4px 8px;
+      border-bottom: 2px dashed #ecd9ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .folder-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--folder-border);
+      background: #fff;
+      color: var(--folder-text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .folder-chip:hover { background: var(--folder-bg); }
+    .folder-chip.active {
+      background: linear-gradient(135deg, #a855f7 0%, #c026d3 100%);
+      border-color: #9333ea;
+      color: #fff;
+      box-shadow: 0 3px 0 #7e22ce;
+    }
+    .folder-chip-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .folder-chip-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .folder-count {
+      font-size: 0.72rem;
+      background: rgba(126, 34, 206, 0.1);
+      color: var(--folder-text);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .folder-chip.active .folder-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+    .folder-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      line-height: 1;
+      opacity: 0.65;
+      flex-shrink: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .folder-del:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .add-folder-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1.5px dashed #b980f0;
+      background: #faf5ff;
+      color: var(--folder-text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .add-folder-btn:hover {
+      background: var(--folder-bg);
+      border-style: solid;
+    }
+    .sidebar-empty-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 4px 4px 10px;
+      line-height: 1.5;
+    }
 
     /* スマホのみ改行用クラス */
     .sp-br { display: none; }
@@ -111,7 +245,6 @@
       color: var(--text);
       line-height: 1.7;
     }
-    /* 「ボイ」「みつ」のロゴカラー強調 */
     .catchcopy .logo-accent {
       background: linear-gradient(135deg, #ff6b9d 0%, #ff5c8a 55%, #ff8e72 100%);
       -webkit-background-clip: text;
@@ -128,7 +261,6 @@
       color: var(--text);
       font-weight: 500;
     }
-    /* やわらかいメモ風注意書き（CAUTIONバッジ） */
     .notice-box {
       position: relative;
       background: #fffaf5;
@@ -286,80 +418,6 @@
     }
     .hidden { display: none !important; }
 
-    /* マイフォルダ管理バー */
-    .folder-bar {
-      background: var(--card);
-      border: 2px solid #ecd9ff;
-      border-radius: 20px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(126, 34, 206, 0.06);
-    }
-    .folder-bar-label {
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: var(--folder-text);
-      margin-right: 4px;
-      white-space: nowrap;
-    }
-    .folder-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--folder-border);
-      background: #fff;
-      color: var(--folder-text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .folder-chip:hover { background: var(--folder-bg); }
-    .folder-chip.active {
-      background: var(--folder-text);
-      border-color: var(--folder-text);
-      color: #fff;
-    }
-    .folder-del {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      font-size: 0.72rem;
-      line-height: 1;
-      opacity: 0.7;
-      transition: opacity 0.15s, background 0.15s;
-    }
-    .folder-del:hover {
-      opacity: 1;
-      background: rgba(0, 0, 0, 0.18);
-    }
-    .add-folder-btn {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1.5px dashed #b980f0;
-      background: #faf5ff;
-      color: var(--folder-text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .add-folder-btn:hover {
-      background: var(--folder-bg);
-      border-style: solid;
-    }
-
     /* 件数・KU100絞り込み・検索・並び替えバー */
     .meta-bar {
       display: flex;
@@ -372,12 +430,27 @@
       font-weight: 700;
       color: var(--muted);
     }
+    .result-badge-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     #resultCount {
       color: var(--text);
       background: #fff;
       padding: 4px 12px;
       border-radius: 999px;
       border: 1.5px solid #ffe2ec;
+    }
+    .active-folder-label {
+      background: var(--folder-bg);
+      color: var(--folder-text);
+      border: 1.5px solid var(--folder-border);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
     .meta-actions {
       display: flex;
@@ -468,7 +541,7 @@
     /* カード一覧 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
       margin-bottom: 40px;
     }
@@ -487,7 +560,6 @@
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
     }
-    /* 検索時専用ワイドカード */
     .card.detail-card {
       grid-column: 1 / -1;
       max-width: 680px;
@@ -590,7 +662,6 @@
       font-size: 0.98rem;
       font-weight: 900;
     }
-    /* カード内のメモプレビュー */
     .card-memo-preview {
       background: #faf5ff;
       border: 1.5px dashed #d8b4fe;
@@ -669,7 +740,9 @@
       border: 2.5px solid #e0c3fc;
       box-shadow: 0 18px 40px rgba(53, 44, 68, 0.22);
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 24px 22px 20px;
     }
     .modal-title {
@@ -687,24 +760,88 @@
       color: var(--text);
       margin-bottom: 6px;
     }
-    .modal-select {
-      width: 100%;
-      padding: 9px 12px;
+    /* モーダル内フォルダ新規作成行 */
+    .modal-new-folder-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .modal-new-folder-input {
+      flex: 1;
+      padding: 8px 12px;
       border: 2px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.86rem;
       color: var(--text);
       background: #faf5ff;
     }
-    .modal-select:focus {
+    .modal-new-folder-input:focus {
       outline: none;
       border-color: #a855f7;
+      background: #fff;
+    }
+    .modal-add-folder-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #a855f7;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #7e22ce;
+    }
+    .modal-add-folder-btn:hover { background: #9333ea; }
+    /* 複数選択チェックボックス群 */
+    .modal-folder-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #faf5ff;
+      min-height: 46px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .modal-folder-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .folder-check-label {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0 !important;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--folder-border);
+      background: #fff;
+      color: var(--folder-text);
+      font-size: 0.8rem !important;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .folder-check-label input[type="checkbox"] {
+      accent-color: #9333ea;
+      cursor: pointer;
+      margin: 0;
+    }
+    .folder-check-label:has(input:checked) {
+      background: var(--folder-text);
+      border-color: var(--folder-text);
+      color: #fff;
     }
     .modal-textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 100px;
       padding: 10px 12px;
       border: 2px solid var(--border);
       border-radius: 14px;
@@ -916,7 +1053,32 @@
     }
     footer a:hover { text-decoration: underline; }
 
-    /* スマホ幅での改行・文字サイズ最適化 */
+    /* タブレット・スマホ幅ではサイドバーを上部に横並び表示 */
+    @media (max-width: 960px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .folder-sidebar {
+        position: static;
+        max-height: none;
+      }
+      .folder-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .folder-chip {
+        width: auto;
+        border-radius: 999px;
+        padding: 5px 12px;
+      }
+      .add-folder-btn {
+        width: auto;
+        border-radius: 999px;
+      }
+    }
+
     @media (max-width: 600px) {
       .sp-br { display: inline; }
       header { padding: 26px 18px 22px; }
@@ -940,191 +1102,194 @@
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <span class="project-by">Project by 宵之世舎</span>
-    <div class="logo-wrap">
-      <!-- ボイみつ オリジナルSVGタイトルロゴ -->
-      <svg class="site-logo" viewBox="0 0 360 96" role="img" aria-label="ボイみつ" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff6b9d"/>
-            <stop offset="55%" stop-color="#ff5c8a"/>
-            <stop offset="100%" stop-color="#ff8e72"/>
-          </linearGradient>
-          <linearGradient id="micGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00d4c3"/>
-            <stop offset="100%" stop-color="#00a89b"/>
-          </linearGradient>
-        </defs>
-        <!-- キラッとアクセント -->
-        <path d="M98 14 L100.5 21 L107.5 23.5 L100.5 26 L98 33 L95.5 26 L88.5 23.5 L95.5 21 Z" fill="#ffd23f"/>
-        <circle cx="322" cy="20" r="5" fill="#ffd23f"/>
-        <circle cx="332" cy="34" r="3" fill="#00c4b4"/>
-        <!-- ぷっくりマイクアイコン -->
-        <g transform="translate(26, 12)">
-          <circle cx="36" cy="36" r="33" fill="url(#micGrad)" stroke="#ffffff" stroke-width="4"/>
-          <rect x="27" y="16" width="18" height="27" rx="9" fill="#ffffff"/>
-          <line x1="31" y1="24" x2="41" y2="24" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="31" y1="30" x2="41" y2="30" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M21 35 A15 15 0 0 0 51 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="36" y1="50" x2="36" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="28" y1="57" x2="44" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-        </g>
-        <!-- タイトル文字（白フチ＋グラデ） -->
-        <text x="112" y="64"
-              font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
-              font-size="48"
-              font-weight="900"
-              letter-spacing="2"
-              fill="none"
-              stroke="#ffffff"
-              stroke-width="10"
-              stroke-linejoin="round">ボイみつ</text>
-        <text x="112" y="64"
-              font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
-              font-size="48"
-              font-weight="900"
-              letter-spacing="2"
-              fill="url(#logoGrad)">ボイみつ</text>
-      </svg>
-    </div>
-
-    <p class="catchcopy">
-      音声作品を作りたい！ <br class="sp-br">でもキャラクター<span class="logo-accent">ボイ</span>スどうしよう……。<br>
-      そんなときはこのツールで<br class="sp-br">ザックリ<span class="logo-accent">みつ</span>もろっ！
-    </p>
-
-    <p class="lead-text">
-      成人向け音声作品を作りたいサークル主さんのための、キャスティング・予算検討のざっくりチェックツールです。
-    </p>
-    <div class="notice-box">
-      <span class="notice-badge">CAUTION!</span>
-      <p>・掲載している金額は、各声優様の公式サイトなどからまとめた<strong>ざっくりとした目安</strong>です。<br>
-       ご依頼内容や条件、料金改定などで変わる場合があるため、<strong>最新の正確な金額や受付状況は公式サイト・SNSをご確認ください。</strong></p>
-      <p>・現在は「宅録」のモノラル・バイノーラル料金のみに対応しています。</p>
-      <p>・掲載する声優様は、これからも少しずつ追加していく予定です。</p>
-    </div>
-  </header>
-
-  <section class="controls-wrapper">
-    <div class="search-tabs">
-      <button class="search-tab active" data-search-type="unit">単価から探す</button>
-      <button class="search-tab" data-search-type="budget">予算から逆算する</button>
-    </div>
-
-    <div class="controls">
-      <div class="control-group">
-        <label>収録形式（宅録）</label>
-        <div class="btn-group">
-          <button class="btn-toggle active" data-mode="mono">モノラル</button>
-          <button class="btn-toggle" data-mode="binaural">バイノーラル</button>
-        </div>
-      </div>
-
-      <!-- 単価から探す用（範囲指定：下限〜上限） -->
-      <div class="control-group" id="unitPriceGroup">
-        <label>文字単価の範囲 <span id="rangePriceLabel" class="range-val">2円 〜 6円</span></label>
-        <div class="range-row">
-          <div class="range-sublabel">
-            <span>下限（以上）</span>
-            <span id="minPriceText">2円以上</span>
-          </div>
-          <input type="range" id="minPrice" min="1" max="20" step="0.5" value="2">
-        </div>
-        <div class="range-row">
-          <div class="range-sublabel">
-            <span>上限（以下）</span>
-            <span id="maxPriceText">6円以下</span>
-          </div>
-          <input type="range" id="maxPrice" min="1" max="20" step="0.5" value="6">
-        </div>
-      </div>
-
-      <!-- 予算から逆算する用 -->
-      <div class="control-group hidden" id="budgetGroup">
-        <label>ご予算（声優様への報酬上限）</label>
-        <input type="text" inputmode="numeric" id="budgetInput" class="num-input" value="72,000">
-        <div class="calc-result">逆算上限単価 <strong id="calcUnitPriceLabel">6円以下</strong></div>
-      </div>
-
-      <div class="control-group">
-        <label>想定シナリオ文字数</label>
-        <input type="text" inputmode="numeric" id="charCount" class="num-input" value="12,000">
-      </div>
-    </div>
-  </section>
-
-  <!-- マイフォルダ絞り込み＆作成バー（デフォルト空） -->
-  <div class="folder-bar" id="folderBar">
-    <span class="folder-bar-label">マイフォルダ：</span>
-    <div id="folderChips" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
+<div class="page-layout">
+  <!-- 左サイドバー：マイフォルダ一覧＆新規作成 -->
+  <aside class="folder-sidebar" id="folderSidebar">
+    <h2 class="sidebar-title">📁 マイフォルダ</h2>
+    <div id="folderChips" class="folder-list"></div>
     <button type="button" id="addFolderBtn" class="add-folder-btn">＋ フォルダ作成</button>
-  </div>
+  </aside>
 
-  <div class="meta-bar">
-    <span id="resultCount"></span>
-    <div class="meta-actions">
-      <button type="button" id="ku100FilterBtn" class="ku100-filter-btn hidden">KU100</button>
-      <input type="search" id="keywordInput" class="keyword-input" placeholder="声優名・よみで絞り込み">
-      <div class="sort-wrap">
-        <label for="sortOrder">並び替え：</label>
-        <select id="sortOrder" class="sort-select">
-          <option value="kana">五十音順</option>
-          <option value="priceAsc">単価が低い順</option>
-          <option value="priceDesc">単価が高い順</option>
-        </select>
+  <!-- メインコンテンツ -->
+  <main class="container">
+    <header>
+      <span class="project-by">Project by 宵之世舎</span>
+      <div class="logo-wrap">
+        <!-- ボイみつ オリジナルSVGタイトルロゴ -->
+        <svg class="site-logo" viewBox="0 0 360 96" role="img" aria-label="ボイみつ" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b9d"/>
+              <stop offset="55%" stop-color="#ff5c8a"/>
+              <stop offset="100%" stop-color="#ff8e72"/>
+            </linearGradient>
+            <linearGradient id="micGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4c3"/>
+              <stop offset="100%" stop-color="#00a89b"/>
+            </linearGradient>
+          </defs>
+          <path d="M98 14 L100.5 21 L107.5 23.5 L100.5 26 L98 33 L95.5 26 L88.5 23.5 L95.5 21 Z" fill="#ffd23f"/>
+          <circle cx="322" cy="20" r="5" fill="#ffd23f"/>
+          <circle cx="332" cy="34" r="3" fill="#00c4b4"/>
+          <g transform="translate(26, 12)">
+            <circle cx="36" cy="36" r="33" fill="url(#micGrad)" stroke="#ffffff" stroke-width="4"/>
+            <rect x="27" y="16" width="18" height="27" rx="9" fill="#ffffff"/>
+            <line x1="31" y1="24" x2="41" y2="24" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="31" y1="30" x2="41" y2="30" stroke="#00b8a9" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M21 35 A15 15 0 0 0 51 35" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="36" y1="50" x2="36" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="28" y1="57" x2="44" y2="57" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <text x="112" y="64"
+                font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
+                font-size="48"
+                font-weight="900"
+                letter-spacing="2"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="10"
+                stroke-linejoin="round">ボイみつ</text>
+          <text x="112" y="64"
+                font-family="'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif"
+                font-size="48"
+                font-weight="900"
+                letter-spacing="2"
+                fill="url(#logoGrad)">ボイみつ</text>
+        </svg>
+      </div>
+
+      <p class="catchcopy">
+        音声作品を作りたい！ <br class="sp-br">でもキャラクター<span class="logo-accent">ボイ</span>スどうしよう……。<br>
+        そんなときはこのツールで<br class="sp-br">ザックリ<span class="logo-accent">みつ</span>もろっ！
+      </p>
+
+      <p class="lead-text">
+        成人向け音声作品を作りたいサークル主さんのための、キャスティング・予算検討のざっくりチェックツールです。
+      </p>
+      <div class="notice-box">
+        <span class="notice-badge">CAUTION!</span>
+        <p>・掲載している金額は、各声優様の公式サイトなどからまとめた<strong>ざっくりとした目安</strong>です。<br>
+         ご依頼内容や条件、料金改定などで変わる場合があるため、<strong>最新の正確な金額や受付状況は公式サイト・SNSをご確認ください。</strong></p>
+        <p>・現在は「宅録」のモノラル・バイノーラル料金のみに対応しています。</p>
+        <p>・掲載する声優様は、これからも少しずつ追加していく予定です。</p>
+      </div>
+    </header>
+
+    <section class="controls-wrapper">
+      <div class="search-tabs">
+        <button class="search-tab active" data-search-type="unit">単価から探す</button>
+        <button class="search-tab" data-search-type="budget">予算から逆算する</button>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>収録形式（宅録）</label>
+          <div class="btn-group">
+            <button class="btn-toggle active" data-mode="mono">モノラル</button>
+            <button class="btn-toggle" data-mode="binaural">バイノーラル</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="unitPriceGroup">
+          <label>文字単価の範囲 <span id="rangePriceLabel" class="range-val">2円 〜 6円</span></label>
+          <div class="range-row">
+            <div class="range-sublabel">
+              <span>下限（以上）</span>
+              <span id="minPriceText">2円以上</span>
+            </div>
+            <input type="range" id="minPrice" min="1" max="20" step="0.5" value="2">
+          </div>
+          <div class="range-row">
+            <div class="range-sublabel">
+              <span>上限（以下）</span>
+              <span id="maxPriceText">6円以下</span>
+            </div>
+            <input type="range" id="maxPrice" min="1" max="20" step="0.5" value="6">
+          </div>
+        </div>
+
+        <div class="control-group hidden" id="budgetGroup">
+          <label>ご予算（声優様への報酬上限）</label>
+          <input type="text" inputmode="numeric" id="budgetInput" class="num-input" value="72,000">
+          <div class="calc-result">逆算上限単価 <strong id="calcUnitPriceLabel">6円以下</strong></div>
+        </div>
+
+        <div class="control-group">
+          <label>想定シナリオ文字数</label>
+          <input type="text" inputmode="numeric" id="charCount" class="num-input" value="12,000">
+        </div>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <div class="result-badge-wrap">
+        <span id="resultCount"></span>
+        <span id="activeFolderLabel" class="active-folder-label hidden"></span>
+      </div>
+      <div class="meta-actions">
+        <button type="button" id="ku100FilterBtn" class="ku100-filter-btn hidden">KU100</button>
+        <input type="search" id="keywordInput" class="keyword-input" placeholder="声優名・よみで絞り込み">
+        <div class="sort-wrap">
+          <label for="sortOrder">並び替え：</label>
+          <select id="sortOrder" class="sort-select">
+            <option value="kana">五十音順</option>
+            <option value="priceAsc">単価が低い順</option>
+            <option value="priceDesc">単価が高い順</option>
+          </select>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="vaGrid" class="grid">
-    <div class="status-box">読み込み中...</div>
-  </div>
-
-  <!-- ランダム3名表示のピックアップ枠（条件を満たす人が1人以上いるときだけ表示） -->
-  <section id="pickupSection" class="pickup-section hidden">
-    <div class="pickup-header">
-      <span class="pickup-title">Pick Up! 宵之世舎おすすめの声優様</span>
+    <div id="vaGrid" class="grid">
+      <div class="status-box">読み込み中...</div>
     </div>
-    <div id="pickupGrid" class="grid" style="margin-bottom: 0;"></div>
-  </section>
 
-  <!-- 制作者・シナリオライター紹介枠（ファビュラスお嬢様仕様） -->
-  <section class="promo-card">
-    <span class="promo-ribbon">✦ SPECIAL 営業タイム ✦</span>
-    <h2 class="promo-heading">営業かけさせていただきますわ～</h2>
-    <p class="promo-desc">
-      声優様はこの人に決めた！<br class="sp-br">……でも、肝心の台本はどうしよう！？ってお方！<br>
-      <strong>シナリオライターであるわたくし、<br class="sp-br">真白よぞらがいましてよ～！</strong><br>
-      成人向け音声作品はもちろん、<br class="sp-br">様々な台本をお書きしますわ！
-    </p>
-    <p class="promo-whisper">
-      ここだけの話……<br>
-      「ボイみつでキャスティングした！」<br class="sp-br">と一声くだされば<br>
-      すっこーしだけサービスさせていただきますわ～！
-    </p>
-    <p class="promo-closing">✦ 詳しくはポートフォリオをご覧あそばせ ✦</p>
-    <div class="promo-links">
-      <a href="https://masiroy.github.io/portfolio/" target="_blank" rel="noopener" class="promo-btn primary">ポートフォリオを見にいく</a>
-      <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="promo-btn outline">X（@yozora_40）</a>
-      <a href="https://ci-en.dlsite.com/creator/30233" target="_blank" rel="noopener" class="promo-btn outline"><span class="dot"></span>制作サークル：宵之世舎（Ci-en）</a>
-    </div>
-  </section>
+    <section id="pickupSection" class="pickup-section hidden">
+      <div class="pickup-header">
+        <span class="pickup-title">Pick Up! 宵之世舎おすすめの声優様</span>
+      </div>
+      <div id="pickupGrid" class="grid" style="margin-bottom: 0;"></div>
+    </section>
 
-  <footer>
-    <p>掲載内容の修正・削除をご希望の声優様は、<br class="sp-br">お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="nowrap">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。<br class="sp-br"><span class="nowrap">速やかに対応いたします。</span></p>
-    <p>&copy; 宵之世舎</p>
-  </footer>
+    <section class="promo-card">
+      <span class="promo-ribbon">✦ SPECIAL 営業タイム ✦</span>
+      <h2 class="promo-heading">営業かけさせていただきますわ～</h2>
+      <p class="promo-desc">
+        声優様はこの人に決めた！<br class="sp-br">……でも、肝心の台本はどうしよう！？ってお方！<br>
+        <strong>シナリオライターであるわたくし、<br class="sp-br">真白よぞらがいましてよ～！</strong><br>
+        成人向け音声作品はもちろん、<br class="sp-br">様々な台本をお書きしますわ！
+      </p>
+      <p class="promo-whisper">
+        ここだけの話……<br>
+        「ボイみつでキャスティングした！」<br class="sp-br">と一声くだされば<br>
+        すっこーしだけサービスさせていただきますわ～！
+      </p>
+      <p class="promo-closing">✦ 詳しくはポートフォリオをご覧あそばせ ✦</p>
+      <div class="promo-links">
+        <a href="https://masiroy.github.io/portfolio/" target="_blank" rel="noopener" class="promo-btn primary">ポートフォリオを見にいく</a>
+        <a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="promo-btn outline">X（@yozora_40）</a>
+        <a href="https://ci-en.dlsite.com/creator/30233" target="_blank" rel="noopener" class="promo-btn outline"><span class="dot"></span>制作サークル：宵之世舎（Ci-en）</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>掲載内容の修正・削除をご希望の声優様は、<br class="sp-br">お手数ですが<a href="https://x.com/yozora_40" target="_blank" rel="noopener" class="nowrap">真白よぞら X（@yozora_40）のDM</a>までご連絡ください。<br class="sp-br"><span class="nowrap">速やかに対応いたします。</span></p>
+      <p>&copy; 宵之世舎</p>
+    </footer>
+  </main>
 </div>
 
-<!-- メモ・フォルダ編集モーダル -->
+<!-- メモ・フォルダ編集モーダル（新規作成＆複数選択対応） -->
 <div id="memoModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
   <div class="modal-box">
     <h3 class="modal-title"><span id="modalVaName"></span> さんのメモ・フォルダ</h3>
     <div class="modal-field">
-      <label for="modalFolderSelect">フォルダ</label>
-      <select id="modalFolderSelect" class="modal-select"></select>
+      <label>フォルダ（複数選択できます）</label>
+      <div class="modal-new-folder-row">
+        <input type="text" id="modalNewFolderInput" class="modal-new-folder-input" placeholder="新しいフォルダ名（例：依頼検討）">
+        <button type="button" id="modalAddFolderBtn" class="modal-add-folder-btn">＋ 作成</button>
+      </div>
+      <div id="modalFolderChecklist" class="modal-folder-checklist"></div>
     </div>
     <div class="modal-field">
       <label for="modalMemoInput">メモ</label>
@@ -1141,7 +1306,6 @@
 <script>
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaAH9MEHEoQ1l0irr0B113eNwdRs6SoyF0kUAqY6dRUJgVdq21jZvyhkqlsvXFbFVi762wHL-_i5W1/pub?gid=1192603626&single=true&output=csv";
   const CACHE_KEY = "va_estimate_tool_csv_v1";
-  // ユーザーデータ保存用（サイト改修やスプシ更新では絶対に上書き・削除しない独立キー）
   const USER_DATA_KEY = "voimitsu_user_data_v1";
 
   let voiceActors = [];
@@ -1149,12 +1313,13 @@
   let isLoaded = false;
 
   let currentMode = 'mono';
-  let currentSearchType = 'unit'; // 'unit' or 'budget'
+  let currentSearchType = 'unit';
   let filterKu100Only = false;
   let currentFolderFilter = '__ALL__';
   let editingVaName = null;
+  let modalTempFolders = [];
 
-  // ユーザーデータ：{ folders: string[], items: { [vaName]: { folder: string, memo: string } } }
+  // ユーザーデータ：{ folders: string[], items: { [vaName]: { folders: string[], memo: string } } }
   let userData = loadUserData();
 
   function loadUserData() {
@@ -1162,23 +1327,39 @@
       const raw = localStorage.getItem(USER_DATA_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
-          folders: Array.isArray(parsed.folders) ? parsed.folders : [],
-          items: (parsed.items && typeof parsed.items === 'object') ? parsed.items : {}
-        };
+        const folders = Array.isArray(parsed.folders) ? parsed.folders : [];
+        const rawItems = (parsed.items && typeof parsed.items === 'object') ? parsed.items : {};
+        const items = {};
+        Object.keys(rawItems).forEach(k => {
+          const entry = rawItems[k] || {};
+          // 旧データ（単一 folder 文字列）からの自動移行
+          let fList = [];
+          if (Array.isArray(entry.folders)) {
+            fList = entry.folders.filter(Boolean);
+          } else if (entry.folder) {
+            fList = [entry.folder];
+          }
+          items[k] = {
+            folders: [...new Set(fList)],
+            memo: entry.memo || ''
+          };
+        });
+        return { folders, items };
       }
-    } catch (e) {
-      // 読み込み失敗時は空データで開始
-    }
+    } catch (e) {}
     return { folders: [], items: {} };
   }
 
   function saveUserData() {
     try {
       localStorage.setItem(USER_DATA_KEY, JSON.stringify(userData));
-    } catch (e) {
-      // 容量超過・プライベートモード等は無視
-    }
+    } catch (e) {}
+  }
+
+  function getVaFolders(vaName) {
+    const info = userData.items[vaName];
+    if (!info) return [];
+    return Array.isArray(info.folders) ? info.folders : [];
   }
 
   const minPriceInput = document.getElementById('minPrice');
@@ -1199,13 +1380,16 @@
   const pickupSection = document.getElementById('pickupSection');
   const pickupGrid = document.getElementById('pickupGrid');
   const resultCount = document.getElementById('resultCount');
+  const activeFolderLabel = document.getElementById('activeFolderLabel');
   const folderChips = document.getElementById('folderChips');
   const addFolderBtn = document.getElementById('addFolderBtn');
 
   // モーダル要素
   const memoModal = document.getElementById('memoModal');
   const modalVaName = document.getElementById('modalVaName');
-  const modalFolderSelect = document.getElementById('modalFolderSelect');
+  const modalNewFolderInput = document.getElementById('modalNewFolderInput');
+  const modalAddFolderBtn = document.getElementById('modalAddFolderBtn');
+  const modalFolderChecklist = document.getElementById('modalFolderChecklist');
   const modalMemoInput = document.getElementById('modalMemoInput');
   const modalCancelBtn = document.getElementById('modalCancelBtn');
   const modalSaveBtn = document.getElementById('modalSaveBtn');
@@ -1325,18 +1509,38 @@
       .replace(/'/g, '&#39;');
   }
 
-  // フォルダチップの描画
+  function countInFolder(folderName) {
+    return Object.keys(userData.items).filter(vaName => {
+      const list = getVaFolders(vaName);
+      return list.includes(folderName);
+    }).length;
+  }
+
+  // 左サイドバーのフォルダタブ一覧描画
   function renderFolderBar() {
-    let html = `<button type="button" class="folder-chip ${currentFolderFilter === '__ALL__' ? 'active' : ''}" data-folder="__ALL__">すべて</button>`;
-    userData.folders.forEach(folderName => {
-      const active = currentFolderFilter === folderName ? 'active' : '';
-      html += `
-        <button type="button" class="folder-chip ${active}" data-folder="${escapeHtml(folderName)}">
-          <span>${escapeHtml(folderName)}</span>
-          <span class="folder-del" data-del-folder="${escapeHtml(folderName)}" title="フォルダを削除">×</span>
-        </button>
-      `;
-    });
+    let html = `
+      <button type="button" class="folder-chip ${currentFolderFilter === '__ALL__' ? 'active' : ''}" data-folder="__ALL__">
+        <span class="folder-chip-main"><span class="folder-chip-name">すべて表示</span></span>
+      </button>
+    `;
+
+    if (userData.folders.length === 0) {
+      html += `<p class="sidebar-empty-hint">まだフォルダがありません。下のボタンや各声優様の「メモ・フォルダ」から作成できます。</p>`;
+    } else {
+      userData.folders.forEach(folderName => {
+        const active = currentFolderFilter === folderName ? 'active' : '';
+        const cnt = countInFolder(folderName);
+        html += `
+          <button type="button" class="folder-chip ${active}" data-folder="${escapeHtml(folderName)}">
+            <span class="folder-chip-main">
+              <span class="folder-chip-name" title="${escapeHtml(folderName)}">${escapeHtml(folderName)}</span>
+              <span class="folder-count">${cnt}</span>
+            </span>
+            <span class="folder-del" data-del-folder="${escapeHtml(folderName)}" title="フォルダを削除">×</span>
+          </button>
+        `;
+      });
+    }
     folderChips.innerHTML = html;
 
     folderChips.querySelectorAll('.folder-chip').forEach(btn => {
@@ -1348,8 +1552,9 @@
           if (confirm(`フォルダ「${fName}」を削除しますか？\n（※中に入っていたメモは消えません）`)) {
             userData.folders = userData.folders.filter(f => f !== fName);
             Object.keys(userData.items).forEach(k => {
-              if (userData.items[k].folder === fName) {
-                userData.items[k].folder = '';
+              const info = userData.items[k];
+              if (info && Array.isArray(info.folders)) {
+                info.folders = info.folders.filter(f => f !== fName);
               }
             });
             if (currentFolderFilter === fName) currentFolderFilter = '__ALL__';
@@ -1366,7 +1571,7 @@
     });
   }
 
-  // 新しいフォルダ追加
+  // サイドバーから新規フォルダ作成
   addFolderBtn.addEventListener('click', () => {
     const name = prompt('作成するフォルダ名を入力してください（例：依頼検討、お気に入り など）');
     if (name === null) return;
@@ -1381,24 +1586,72 @@
     renderFolderBar();
   });
 
+  // モーダル内のフォルダチェックボックス描画
+  function renderModalFolderChecklist() {
+    if (userData.folders.length === 0) {
+      modalFolderChecklist.innerHTML = `<p class="modal-folder-empty">上の入力欄からフォルダを作成できます。</p>`;
+      return;
+    }
+    modalFolderChecklist.innerHTML = userData.folders.map(f => {
+      const checked = modalTempFolders.includes(f) ? 'checked' : '';
+      return `
+        <label class="folder-check-label">
+          <input type="checkbox" value="${escapeHtml(f)}" ${checked}>
+          <span>${escapeHtml(f)}</span>
+        </label>
+      `;
+    }).join('');
+
+    modalFolderChecklist.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          if (!modalTempFolders.includes(cb.value)) modalTempFolders.push(cb.value);
+        } else {
+          modalTempFolders = modalTempFolders.filter(f => f !== cb.value);
+        }
+      });
+    });
+  }
+
+  // モーダル内でのフォルダ新規作成
+  function addFolderFromModal() {
+    const trimmed = modalNewFolderInput.value.trim();
+    if (!trimmed) return;
+    if (!userData.folders.includes(trimmed)) {
+      userData.folders.push(trimmed);
+      saveUserData();
+      renderFolderBar();
+    }
+    if (!modalTempFolders.includes(trimmed)) {
+      modalTempFolders.push(trimmed);
+    }
+    modalNewFolderInput.value = '';
+    renderModalFolderChecklist();
+  }
+
+  modalAddFolderBtn.addEventListener('click', addFolderFromModal);
+  modalNewFolderInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addFolderFromModal();
+    }
+  });
+
   // メモ・フォルダ編集モーダルを開く
   function openMemoModal(vaName) {
     editingVaName = vaName;
-    const info = userData.items[vaName] || { folder: '', memo: '' };
+    const info = userData.items[vaName] || { folders: [], memo: '' };
+    modalTempFolders = [...(Array.isArray(info.folders) ? info.folders : [])];
     modalVaName.textContent = vaName;
-
-    let options = `<option value="">（フォルダなし）</option>`;
-    userData.folders.forEach(f => {
-      const selected = info.folder === f ? 'selected' : '';
-      options += `<option value="${escapeHtml(f)}" ${selected}>${escapeHtml(f)}</option>`;
-    });
-    modalFolderSelect.innerHTML = options;
+    modalNewFolderInput.value = '';
     modalMemoInput.value = info.memo || '';
+    renderModalFolderChecklist();
     memoModal.classList.remove('hidden');
   }
 
   function closeMemoModal() {
     editingVaName = null;
+    modalTempFolders = [];
     memoModal.classList.add('hidden');
   }
 
@@ -1409,16 +1662,17 @@
 
   modalSaveBtn.addEventListener('click', () => {
     if (!editingVaName) return;
-    const folder = modalFolderSelect.value;
+    const folders = [...new Set(modalTempFolders)];
     const memo = modalMemoInput.value.trim();
 
-    if (!folder && !memo) {
+    if (folders.length === 0 && !memo) {
       delete userData.items[editingVaName];
     } else {
-      userData.items[editingVaName] = { folder, memo };
+      userData.items[editingVaName] = { folders, memo };
     }
     saveUserData();
     closeMemoModal();
+    renderFolderBar();
     render();
   });
 
@@ -1433,11 +1687,12 @@
     const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
     const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
-    const uInfo = userData.items[va.name] || { folder: '', memo: '' };
-    const folderBadge = uInfo.folder ? `<span class="user-folder-badge">${escapeHtml(uInfo.folder)}</span>` : '';
-    const badgesHtml = (pickupHtml || folderBadge) ? `<div class="card-badges">${pickupHtml}${folderBadge}</div>` : '';
+    const uInfo = userData.items[va.name] || { folders: [], memo: '' };
+    const fList = Array.isArray(uInfo.folders) ? uInfo.folders : [];
+    const folderBadges = fList.map(f => `<span class="user-folder-badge">${escapeHtml(f)}</span>`).join('');
+    const badgesHtml = (pickupHtml || folderBadges) ? `<div class="card-badges">${pickupHtml}${folderBadges}</div>` : '';
     const memoPreview = uInfo.memo ? `<div class="card-memo-preview" title="${escapeHtml(uInfo.memo)}">${escapeHtml(uInfo.memo)}</div>` : '';
-    const memoBtnLabel = (uInfo.folder || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
+    const memoBtnLabel = (fList.length > 0 || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
 
     return `
       <article class="card">
@@ -1478,16 +1733,17 @@
     const urlBtn = (va.url && !isDashOnly(va.url)) ? `<a href="${escapeHtml(va.url)}" target="_blank" rel="noopener" class="link-btn">価格ページ</a>` : '';
     const xBtn = (va.x && !isDashOnly(va.x)) ? `<a href="${escapeHtml(va.x)}" target="_blank" rel="noopener" class="link-btn secondary">X</a>` : '';
 
-    const uInfo = userData.items[va.name] || { folder: '', memo: '' };
-    const folderBadge = uInfo.folder ? `<div class="card-badges"><span class="user-folder-badge">${escapeHtml(uInfo.folder)}</span></div>` : '';
+    const uInfo = userData.items[va.name] || { folders: [], memo: '' };
+    const fList = Array.isArray(uInfo.folders) ? uInfo.folders : [];
+    const folderBadges = fList.length > 0 ? `<div class="card-badges">${fList.map(f => `<span class="user-folder-badge">${escapeHtml(f)}</span>`).join('')}</div>` : '';
     const memoPreview = uInfo.memo ? `<div class="card-memo-preview" title="${escapeHtml(uInfo.memo)}">${escapeHtml(uInfo.memo)}</div>` : '';
-    const memoBtnLabel = (uInfo.folder || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
+    const memoBtnLabel = (fList.length > 0 || uInfo.memo) ? 'メモ・フォルダを編集' : '＋ メモ・フォルダ';
 
     return `
       <article class="card detail-card">
         <div>
           <div class="card-header">
-            ${folderBadge}
+            ${folderBadges}
             ${kanaHtml}
             <div class="va-name-row">
               <h2 class="va-name">${escapeHtml(va.name)}</h2>
@@ -1549,6 +1805,13 @@
 
     updateModeButtons(isSearching);
 
+    if (isFolderFiltering) {
+      activeFolderLabel.textContent = `📁 ${currentFolderFilter}`;
+      activeFolderLabel.classList.remove('hidden');
+    } else {
+      activeFolderLabel.classList.add('hidden');
+    }
+
     let minPrice = 0;
     let maxPrice = 0;
 
@@ -1586,15 +1849,15 @@
     const filtered = voiceActors
       .filter(va => {
         if (isFolderFiltering) {
-          const uInfo = userData.items[va.name];
-          if (!uInfo || uInfo.folder !== currentFolderFilter) return false;
+          const fList = getVaFolders(va.name);
+          if (!fList.includes(currentFolderFilter)) return false;
         }
         if (isSearching) {
           const targetName = va.name.toLowerCase();
           const targetKana = va.kana.toLowerCase();
           return targetName.includes(keyword) || targetKana.includes(keyword);
         }
-        if (isFolderFiltering) return true; // フォルダ絞り込み中は単価範囲に関係なく全員表示
+        if (isFolderFiltering) return true;
         const p = va[currentMode];
         if (p === null || p < minPrice || p > maxPrice) return false;
         if (currentMode === 'binaural' && filterKu100Only && !va.ku100) return false;
